@@ -1,54 +1,45 @@
 # Getting Started
 
-Welcome to the official documentation for **Invoice Generator C**.
-
-This corporate platform is a complete system for debt calculation, agreement formalization, and management with advanced audit and security features.
+This guide configures your repository from zero to running docs.
 
 ## Prerequisites
 
-To run the project, you will need:
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
-- [Node.js 18+](https://nodejs.org/) and Angular CLI 17+
-- [Docker and Docker Compose](https://www.docker.com/)
+- Node.js 20+
+- npm 10+
 
-## Installation and Execution (Docker)
+## Install and generate
 
-The easiest way to run the project locally with all its dependent services (SQL Server, Redis, RabbitMQ, LocalStack S3) is by using Docker Compose.
+1. Install package:
+   - `npm install gitpagedocs`
+2. Generate docs config and versions:
+   - `npx gitpagedocs`
+3. Optional: generate local layouts/templates:
+   - `npx gitpagedocs --layoutconfig`
 
-```bash
-# Clone the repository
-git clone https://github.com/vidigal-code/invoice-generator-c.git
-cd invoice-generator-c
+## Local run
 
-# Bring up the complete infrastructure via Docker
-docker-compose up -d
-```
+1. Development:
+   - `npm run dev`
+2. Production locally:
+   - `npm run build`
+   - `npm start`
 
-Access the services:
-- **Frontend Dashboard**: http://localhost:8081
-- **API Swagger/ReDoc**: http://localhost:8081/swagger
-- **RabbitMQ Management**: http://localhost:15672
+## CLI behavior
 
-## Essential Environment Variables
+`npx gitpagedocs` generates only artifacts in `gitpagedocs/`:
 
-The following variables configure the environment in `appsettings.json` or Docker variables:
-- `ConnectionStrings:DefaultConnection`: Connection to SQL Server.
-- `Security:CorsOrigins`: Allowed frontend origins to prevent CORS block.
-- `AdminSettings:AdminEmail` / `AdminSettings:AdminPassword`: Seed credentials for the first administrator.
+- JSON + markdown docs assets
+- No `index.html`
+- No `index.js`
+- No install command execution
 
-## npm Scripts and .NET Commands
+## Repository search mode
 
-**Backend:**
-```bash
-cd backend
-dotnet restore
-dotnet build
-dotnet run --environment Development
-```
+Local repository search is controlled by:
 
-**Frontend:**
-```bash
-cd frontend
-npm install
-npm start
-```
+- `GITPAGEDOCS_REPOSITORY_SEARCH=true`
+- `GITPAGEDOCS_REPOSITORY_SEARCH=false`
+
+On GitHub Pages builds (`GITHUB_ACTIONS=true`), repository-search home is enabled.
+
+> Version: 1.0.0

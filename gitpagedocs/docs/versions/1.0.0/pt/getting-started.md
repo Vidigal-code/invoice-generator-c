@@ -1,54 +1,40 @@
-# Primeiros Passos
+# Primeiros passos
 
-Bem-vindo à documentação oficial do **Invoice Generator C**.
+Este guia leva o projeto do zero ate docs rodando.
 
-Esta plataforma corporativa é um sistema completo de cálculo de dívidas, formalização de acordos e gestão com recursos avançados de auditoria e segurança.
+## Pre-requisitos
 
-## Pré-requisitos
+- Node.js 20+
+- npm 10+ (ou pnpm)
 
-Para executar o projeto, você precisará de:
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
-- [Node.js 18+](https://nodejs.org/) e Angular CLI 17+
-- [Docker e Docker Compose](https://www.docker.com/)
+## Setup local
 
-## Instalação e Execução (Docker)
+1. Instale dependencias:
+   - `npm install`
+2. Gere/atualize os artefatos de docs:
+   - `npm run gitpagedocs`
+3. Inicie o desenvolvimento:
+   - `npm run dev`
+4. Build e execucao local de producao:
+   - `npm run build`
+   - `npm start`
 
-A forma mais fácil de rodar o projeto localmente com todos os seus serviços dependentes (SQL Server, Redis, RabbitMQ, LocalStack S3) é utilizando o Docker Compose.
+## Comportamento da CLI
 
-```bash
-# Clone o repositório
-git clone https://github.com/vidigal-code/invoice-generator-c.git
-cd invoice-generator-c
+`npx gitpagedocs` (ou `npm run gitpagedocs`) gera os artefatos na pasta oficial `gitpagedocs/`.
 
-# Suba a infraestrutura completa via Docker
-docker-compose up -d
-```
+- Gera somente markdown/json
+- Nao gera `index.html`
+- Nao gera `index.js`
+- Nao executa comandos de instalacao
 
-Acesse os serviços:
-- **Painel Frontend**: http://localhost:8081
-- **API Swagger/ReDoc**: http://localhost:8081/swagger
-- **RabbitMQ Management**: http://localhost:15672
+## Modo de busca por repositorio
 
-## Variáveis de Ambiente Essenciais
+No ambiente local, o controle e por variavel:
 
-As seguintes variáveis configuram o ambiente em `appsettings.json` ou variáveis do Docker:
-- `ConnectionStrings:DefaultConnection`: Conexão ao SQL Server.
-- `Security:CorsOrigins`: Origens frontend permitidas para evitar bloqueio CORS.
-- `AdminSettings:AdminEmail` / `AdminSettings:AdminPassword`: Credenciais do primeiro administrador no Seed do sistema.
+- `GITPAGEDOCS_REPOSITORY_SEARCH=true`
+- `GITPAGEDOCS_REPOSITORY_SEARCH=false`
 
-## Scripts npm e Comandos .NET
+Em build de GitHub Pages (`GITHUB_ACTIONS=true`), a busca de repositorio fica sempre ativa.
 
-**Backend:**
-```bash
-cd backend
-dotnet restore
-dotnet build
-dotnet run --environment Development
-```
-
-**Frontend:**
-```bash
-cd frontend
-npm install
-npm start
-```
+> Versao: 1.0.0
