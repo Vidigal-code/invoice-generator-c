@@ -1,5 +1,17 @@
 .env
-backend/bin/
-backend/obj/
-.idea
-.vscode
+.idea/
+.vscode/
+.vs/
+*.user
+
+# .NET
+**/bin/
+**/obj/
+**/TestResults/
+.sonarqube/
+
+# Node / Angular
+**/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
