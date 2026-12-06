@@ -8,9 +8,9 @@ The root configuration retains project identity, theme and version history. Offi
 
 ## Reading and editing
 
-- Start with [project context](docs/versions/1.0.0/pt/project-guide.md) or the [English guide](docs/versions/1.0.0/en/project-guide.md).
-- Check [source reference](docs/versions/1.0.0/pt/source-reference.md) for declared dependencies, scripts, API routes and configuration names.
-- Keep Portuguese, English and Spanish routes synchronized in `docs/versions/1.0.0/config.json`.
+- Start with [getting started](docs/versions/1.0.0/en/getting-started.md) ([português](docs/versions/1.0.0/pt/getting-started.md)).
+- The challenge scope document is [technical scope](docs/versions/1.0.0/en/technical-scope.md) ([escopo técnico](docs/versions/1.0.0/pt/technical-scope.md)).
+- Every page exists in Portuguese (`pt/`) and English (`en/`). Keep both in step, and keep their routes synchronized in `docs/versions/1.0.0/config.json`.
 - Validate JSON, Markdown links and route destinations before publishing. Never copy private environment files into documentation.
 
 ## Toolchain

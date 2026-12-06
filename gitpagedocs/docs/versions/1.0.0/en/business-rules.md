@@ -1,31 +1,113 @@
-# Business Rules
+# Business rules
 
-Application for collection contracts, debt calculation, agreement negotiation and installment documents. The backend is C#/.NET despite the -c suffix. Generated payment slips/codes are demonstrative: formalization does not register a bank charge or confirm bank payment.
+Rules of the collection wallet applied by the API. All parameters live under `Wallets:Standard` in `appsettings.json` and can be overridden by environment variables.
 
-## Workflow and failure cases
+## Wallet parameters
 
-1. Registration → password/user validation → password hashing → login → JWT and HttpOnly/Secure/SameSite=Strict cookie. Login also returns Token in JSON. Controllers and ContractAccessService enforce roles and contract access. AdminPanel handles user/contract administration; the HTTP catalog is in the reference.
+| Parameter | Default | Key |
+|-----------|---------|-----|
+| Rules version | `2026.1` | `RulesVersion` |
+| Late penalty | 2% of principal | `PenaltyPercent` |
+| Default interest | 1% per month, simple, pro rata per day | `MonthlyInterestPercent` |
+| Maximum agreement installments | 12 | `MaxInstallments` |
+| Minimum installment | R$ 50.00 | `MinInstallmentAmount` |
+| First due date window | up to 10 days | `MaxDaysToFirstDueDate` |
+| Discount on charges | single payment 50%; up to 6 installments 20%; up to 12 installments 0% | `DiscountTiers` |
 
-2. Contract → installments → portfolio-specific calculation. Per installment, daysOverdue=max(0, referenceDate-dueDate); penalty=principal×percent/100 only when overdue; interest=principal×(monthlyRate/100/daysPerMonth)×daysOverdue. Rates come from AppSettings; invalid daysPerMonth falls back to 30. CurrentValue sums principal, penalty and interest. The query uses cache and checks contract access.
+Configuration is validated at startup: the application does not start with inconsistent rules.
 
-3. Formalization validates 1–24 installments, acquires Redis formalize:{contractId} for 45 seconds and checks access/active agreements. Lock failure returns 409; an active agreement returns 400. It creates Agreement/Billets, divides the amount rounded to two decimals and uses 30-day due-date intervals. QuestPDF generates PDFs in the handler before event publication.
+## Debt calculation
 
-4. Each PDF goes to storage; upload failure makes the handler store a mock URL. The contract becomes Negotiated and publishes AgreementFormalizedEvent. The consumer invalidates the debt cache and records idem:agreement:{id} in Redis for 30 days; it does not generate PDFs. Payment-slip queries check access and attempt PDF retrieval with an HTML fallback in the service.
+Only the contract's **open** installments are included. For each one:
 
-5. GenericRepository.AddAsync and UpdateAsync call SaveChangesAsync immediately. Agreement is persisted before the PDF loop, each Billet after upload, and the contract before the event. The entire formalization has no wrapping transaction; intermediate failure can leave a partial agreement/installments. Inspect persisted state before retrying.
+```text
+days overdue = max(0, reference date − due date)
+penalty      = principal × 2%                    (only when overdue)
+interest     = principal × 1% ÷ 30 × days overdue
+total        = principal + penalty + interest
+```
 
-## Related files
+- Penalty and interest are rounded to cents **per installment** (half a cent rounds up).
+- The contract debt is the sum of the rounded installments.
+- The reference date is the current day in the `America/Sao_Paulo` time zone.
 
-- [backend/Application/Commands/CreateAgreementCommandHandler.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/Application/Commands/CreateAgreementCommandHandler.cs)
-- [backend/Application/Consumers/AgreementFormalizedConsumer.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/Application/Consumers/AgreementFormalizedConsumer.cs)
-- [backend/Application/Debt/InvoiceGeneratorCDebtCalculationStrategy.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/Application/Debt/InvoiceGeneratorCDebtCalculationStrategy.cs)
-- [backend/Application/Services/Contracts/ContractAccessService.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/Application/Services/Contracts/ContractAccessService.cs)
-- [backend/Application/Queries/GetBilletPdfQueryHandler.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/Application/Queries/GetBilletPdfQueryHandler.cs)
-- [backend/Infrastructure/Configuration/AppSettings.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/Infrastructure/Configuration/AppSettings.cs)
-- [docker-compose.yml](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/docker-compose.yml)
-- [backend/Infrastructure/Repositories/GenericRepository.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/Infrastructure/Repositories/GenericRepository.cs)
+### Example
 
-## Navigation
+Installment of R$ 1,000.00, 30 days overdue:
 
-- [Project guide](?menu=en&lang=en&id=19)
-- [Source reference](?menu=en&lang=en&id=20)
+| Component | Calculation | Amount |
+|-----------|-------------|--------|
+| Principal | — | R$ 1,000.00 |
+| Penalty | 1,000.00 × 2% | R$ 20.00 |
+| Interest | 1,000.00 × 1% ÷ 30 × 30 | R$ 10.00 |
+| **Total** | | **R$ 1,030.00** |
+
+### Traceability
+
+The calculation response carries, for each installment, principal, days overdue, penalty, interest and total, plus the rules version and percentages. When an agreement is formalized, this memory is stored with it and never changes, even if the rules do.
+
+## Agreement
+
+### Conditions
+
+- **Number of installments**: from 1 to the wallet maximum.
+- **First due date**: from today to today + 10 days. The others are due on the same day of the following months.
+
+### Amounts
+
+```text
+charges  = penalty + interest
+discount = charges × tier percentage
+total    = principal + charges − discount
+```
+
+The total is split into equal installments; the cent difference goes to the first one. The installments always add up to the total.
+
+### Validations
+
+| Rule | Response |
+|------|----------|
+| Contract does not exist or belongs to another holder | 404 |
+| Contract is not active or has no open installments | 422 |
+| Installments outside the wallet limit | 422 |
+| First due date outside the window | 422 |
+| Installment below the minimum | 422 |
+| Contract already has an active agreement | 409 |
+| Informed total differs from the recalculated total (stale simulation) | 409 |
+
+### Effects of formalization
+
+In a single transaction:
+
+1. The agreement is created, linked to the contract and the debtor.
+2. Open installments become **renegotiated** and the contract becomes **negotiated**.
+3. One boleto is created for each agreement installment.
+4. The event is written to the audit trail.
+
+Cancelling the contract breaks the active agreement and cancels its pending boletos.
+
+## Boleto
+
+### Barcode (44 positions, FEBRABAN)
+
+| Position | Size | Content |
+|----------|------|---------|
+| 1–3 | 3 | Bank code |
+| 4 | 1 | Currency (`9` = real) |
+| 5 | 1 | General check digit (modulo 11) |
+| 6–9 | 4 | Due factor |
+| 10–19 | 10 | Amount in cents |
+| 20–44 | 25 | Free field: agency (4) + wallet (2) + our number (11) + account (7) + `0` |
+
+- **Due factor**: days since 1997‑10‑07. After reaching 9999 (2025‑02‑21) it restarts at 1000 on the next day.
+- **Digitable line**: 47 digits in five fields, with modulo 10 check digits in the first three.
+- **Our number** (*nosso número*): sequential identifier of the boleto.
+- The code is drawn in ITF‑25 (interleaved 2 of 5).
+
+### PDF
+
+It contains the payer receipt and the compensation slip with: beneficiary and CNPJ, agency and beneficiary code, payer and CPF/CNPJ, contract number, agreement identifier, installment, due date, amount, our number, instructions, digitable line and barcode.
+
+Cancelled boletos cannot be issued.
+
+> Beneficiary data (bank `999`, agency, account) is for demonstration. The boleto follows the FEBRABAN layout but is not registered with a bank; registration belongs to a later stage.

@@ -1,101 +1,111 @@
-# invoice-generator-c
+# Invoice Generator — Carteira de cobrança
 
-## 🇺🇸 English Description
-<details>
-<summary><strong>View Details</strong></summary>
+🇧🇷 Português · [🇺🇸 English](README.en.md)
 
-Welcome to **invoice-generator-c**, an enterprise-style **debt simulation and agreement formalization** white-label platform. The repo is a **full-stack monorepo**: **ASP.NET Core 9** API, **Angular 19** SPA, and **SQL Server**, orchestrated with **Docker Compose** so services stay isolated in containers.
+Portal de negociação de dívidas da carteira de cobrança: calcula a dívida a partir das parcelas em aberto, gera o acordo e emite os boletos em PDF.
 
-### Architecture overview
+## O desafio e onde cada item está
 
-**Backend (`/backend`)** — logical **Clean Architecture** split into physical folders:
+| Entregável | Onde |
+|------------|------|
+| **Escopo técnico** para o time de 7 desenvolvedores | [Escopo técnico](gitpagedocs/docs/versions/1.0.0/pt/technical-scope.md) |
+| **Solução em C#** | [`backend/`](backend/README.md) |
+| Carteira de cobrança implementada | Regras em `Wallets:Standard` ([regras de negócio](gitpagedocs/docs/versions/1.0.0/pt/business-rules.md)) |
+| Cálculo de dívida com base nas parcelas em aberto | `Domain/Debt/DebtCalculator.cs` · `GET /api/contracts/{id}/debt` |
+| Módulo de geração de acordos | `Domain/Agreements/AgreementPlanner.cs` · `POST /api/agreements` |
+| Boletos em PDF vinculados aos acordos | `Domain/Billets` · `Infrastructure/Pdf` · `GET /api/billets/{id}/pdf` |
+| Front para visualização | [`frontend/`](frontend/README.md) |
 
-| Layer | Responsibility |
-|--------|----------------|
-| **API** | HTTP controllers, filters (`ApiResponseFilter`), middleware (exceptions, security headers, audit, rate limiting helpers), `HttpCurrentUserAccessor` |
-| **Application** | CQRS with **MediatR** (commands/queries/handlers), **FluentValidation** (+ pipeline `ValidationBehavior`), domain services (auth, contracts, admin, billets, debt strategies), DTOs, MassTransit **consumer** (`AgreementFormalizedConsumer`) |
-| **Domain** | Entities (users, contracts, agreements, billets, audit, etc.), value rules (e.g. CPF), role names |
-| **Infrastructure** | **EF Core** + SQL Server (`AppDbContext`, repositories, **unit of work**), **Redis** (distributed cache + **distributed locks**), **S3-compatible** storage (encrypted payload wrapper + AES-GCM protector), configuration binding |
+A importação de contratos e parcelas não faz parte do escopo; a aplicação cria contratos de demonstração.
 
-Cross-cutting in **`Program.cs`**: **Serilog** (rolling file; optional **Elasticsearch** sink), **JWT Bearer** with token read from **HttpOnly** `AuthToken` cookie and **JWE** decryption key, global **rate limiting**, request timeouts, Kestrel body limits, **CORS** with credentials, **Polly** resilience on `HttpClient`, **OpenAPI** (`MapOpenApi`), and **dual-language API reference** in Development/Production: OpenAPI **`v1-en`** (English) and **`v1-br`** (Brazilian Portuguese), each with **Swagger UI** and **ReDoc**, plus hub **`/docs`**. CSP is relaxed on `/docs`, `/swagger`, and `/openapi` so bundled documentation UIs load. On startup the API uses **`Database.EnsureCreatedAsync`** (no checked-in migrations) plus optional **demo contract seeding**; the **`db-init`** service runs **`docker/sql/init.sql`** against SQL Server.
+## Como executar
 
-### API documentation (same host as the API — works in Docker)
-
-| Resource | Path |
-|----------|------|
-| Hub | `/docs` |
-| Swagger UI (English) | `/docs/en/swagger` |
-| Swagger UI (pt-BR) | `/docs/br/swagger` |
-| ReDoc (English) | `/docs/en/redoc` |
-| ReDoc (pt-BR) | `/docs/br/redoc` |
-| OpenAPI JSON | `/swagger/v1-en/swagger.json`, `/swagger/v1-br/swagger.json` |
-
-Use the **`api`** service port from Compose (e.g. **`http://localhost:5283`** if `BACKEND_HOST_PORT` is default).
-
-**Frontend (`/frontend`)** — **Angular 19** (standalone components, **Angular Material**). Layout:
-
-- **`core/`** — guards, interceptors (JWT, credentials + **`X-Correlation-ID`**), API services, validators, date adapter, constants  
-- **`features/`** — `home`, `auth` (login/register), `dashboard` (incl. billet viewer), `admin` (logs, dialogs)  
-- **`shared/`** — layout shell, navbar, footer, reusable UI  
-- **`state/`** — shared application state  
-
-**Docker Compose (`docker-compose.yml`)** — typical stack:
-
-- **sqlserver** + **db-init** (SQL bootstrap from `./docker/sql`)  
-- **api** (backend image)  
-- **frontend** (nginx-served Angular build)  
-- **redis**, **rabbitmq** (MassTransit), **elasticsearch** (optional logs), **localstack** (S3 API for local/dev)  
-
-Optional **TDD profiles**: `docker compose --profile test up` runs **backend-test** (`dotnet test`) and **frontend-test** (`ng test` headless).
-
-**Quick start:** configure root **`.env`** (see **`envexample.txt`**), then:
+Pré-requisito: Docker.
 
 ```bash
-docker compose up --build
+cp .env.example .env        # defina DB_PASSWORD e ADMIN_PASSWORD
+docker compose up -d --build
 ```
 
-</details>
+| Endereço | O quê |
+|----------|-------|
+| http://localhost:8081 | Portal |
+| http://localhost:5283/health | Saúde da API |
 
-## 🇧🇷 Descrição em Português
-<details>
-<summary><strong>Ver Detalhes</strong></summary>
+Entre com o usuário e a senha definidos em `ADMIN_USERNAME` e `ADMIN_PASSWORD`. As senhas precisam ter 8 ou mais caracteres, com maiúscula, minúscula, número e caractere especial.
 
-Bem-vindo ao **invoice-generator-c**, plataforma **white-label** para **simulação de dívidas** e **formalização de acordos**. O repositório é um **monorepo full-stack**: API **ASP.NET Core 9**, SPA **Angular 19** e **SQL Server**, orquestrados com **Docker Compose**.
+### Roteiro de demonstração
 
-### Visão da arquitetura
+1. Na tela **Carteira de cobrança**, escolha um contrato `CT-2026-…` e clique em **Calcular dívida**: aparecem os totais e a memória de cálculo por parcela.
+2. Escolha a quantidade de parcelas e o primeiro vencimento e clique em **Simular**.
+3. Clique em **Formalizar acordo**: o acordo é registrado e os boletos são criados.
+4. Clique em **Ver boleto** para abrir o PDF ou copie a linha digitável.
+5. Em **Histórico de acordos**, reabra o acordo; em **Administração**, veja contratos, usuários e a trilha de auditoria.
 
-**Backend (`/backend`)** — **Clean Architecture** refletida em pastas:
+## Regras da carteira
 
-| Camada | Função |
-|--------|--------|
-| **API** | Controllers HTTP, filtros, middlewares (erro, headers, auditoria, rate limit), acesso ao utilizador atual |
-| **Application** | **CQRS** com **MediatR**, **FluentValidation**, serviços de aplicação, DTOs, consumidor **MassTransit** para eventos de acordo |
-| **Domain** | Entidades, regras (ex.: CPF), papéis |
-| **Infrastructure** | **EF Core** + SQL Server, **Redis** (cache e locks), armazenamento estilo **S3** com camada de encriptação |
+| Regra | Valor |
+|-------|-------|
+| Multa | 2% do principal da parcela vencida |
+| Juros | 1% ao mês, simples, pro rata por dia |
+| Desconto sobre encargos | à vista 50% · até 6 parcelas 20% · até 12 parcelas 0% |
+| Parcelas do acordo | até 12, mínimo de R$ 50,00 cada |
+| Primeiro vencimento | em até 10 dias |
 
-O **`Program.cs`** integra **Serilog** (ficheiro; opcional **Elasticsearch**), **JWT** em cookie **HttpOnly** com **JWE**, **rate limiting**, timeouts, **CORS**, **Polly**, **OpenAPI** e **documentação em inglês e pt-BR** (`v1-en`, `v1-br`): **Swagger UI** e **ReDoc**, índice **`/docs`**, ficheiros em **`API/OpenApi/`**, CSP flexível em `/docs` e `/swagger`. Base de dados com **`EnsureCreatedAsync`**; **`db-init`** executa **`docker/sql/init.sql`**.
+Tudo é configurável, sem alterar código. Detalhes em [regras de negócio](gitpagedocs/docs/versions/1.0.0/pt/business-rules.md).
 
-### Documentação da API (Docker)
+## Estrutura
 
-| Recurso | Caminho |
-|---------|---------|
-| Índice | `/docs` |
-| Swagger (inglês) | `/docs/en/swagger` |
-| Swagger (pt-BR) | `/docs/br/swagger` |
-| ReDoc (inglês) | `/docs/en/redoc` |
-| ReDoc (pt-BR) | `/docs/br/redoc` |
-| JSON OpenAPI | `/swagger/v1-en/swagger.json`, `/swagger/v1-br/swagger.json` |
+```text
+backend/     API ASP.NET Core (.NET 10), EF Core, SQL Server, testes
+frontend/    Portal Angular servido por nginx
+gitpagedocs/ Documentação (português e inglês)
+```
 
-Porta do serviço **`api`** no Compose (ex.: **`http://localhost:5283`**).
+## Desenvolvimento
 
-**Frontend (`/frontend`)** — **Angular 19**, componentes **standalone** e **Material**. Estrutura: **`core/`** (guards, interceptors com **`X-Correlation-ID`**, serviços HTTP), **`features/`** (home, auth, dashboard, admin), **`shared/`**, **`state/`**.
-
-**Docker Compose** inclui **SQL Server**, **API**, **frontend**, **Redis**, **RabbitMQ**, **Elasticsearch** e **LocalStack** (S3). Perfil **`test`** para **xUnit** e **Karma** em CI local.
-
-**Início rápido:** configurar **`.env`** na raiz (ver **`envexample.txt`**), depois:
+Backend (.NET 10 SDK e um SQL Server acessível):
 
 ```bash
-docker compose up --build
+cd backend
+dotnet user-secrets --project src/InvoiceGenerator.Api set "ConnectionStrings:Default" "<conexão>"
+dotnet user-secrets --project src/InvoiceGenerator.Api set "Seed:Admin:Username" "admin"
+dotnet user-secrets --project src/InvoiceGenerator.Api set "Seed:Admin:Email" "admin@example.com"
+dotnet user-secrets --project src/InvoiceGenerator.Api set "Seed:Admin:Password" "<senha forte>"
+dotnet run --project src/InvoiceGenerator.Api     # http://localhost:5283 · /swagger
+dotnet test
 ```
 
-</details>
+Frontend (Node.js 22):
+
+```bash
+cd frontend
+npm ci
+npm start      # http://localhost:4200, com /api encaminhado para a API local
+npm test
+```
+
+## Qualidade
+
+- Backend: 92 testes (unidade e integração), compilação sem avisos.
+- Frontend: 28 testes (serviços, interceptador, guardas e fluxo do painel).
+- SonarQube (backend e frontend): *quality gate* aprovado, nenhum *bug*, vulnerabilidade ou *code smell* aberto; 93% de cobertura no backend.
+
+## Documentação
+
+| Página | Conteúdo |
+|--------|----------|
+| [Escopo técnico](gitpagedocs/docs/versions/1.0.0/pt/technical-scope.md) | Problema, requisitos, decisões, time, fatias e cronograma |
+| [Regras de negócio](gitpagedocs/docs/versions/1.0.0/pt/business-rules.md) | Fórmula da dívida, acordo e boleto |
+| [Arquitetura](gitpagedocs/docs/versions/1.0.0/pt/architecture.md) | Estrutura, decisões e modelo de dados |
+| [Referência da API](gitpagedocs/docs/versions/1.0.0/pt/api-reference.md) | Rotas, exemplos e erros |
+| [Frontend](gitpagedocs/docs/versions/1.0.0/pt/frontend.md) | Telas e estrutura do portal |
+| [Segurança e qualidade](gitpagedocs/docs/versions/1.0.0/pt/security-and-quality.md) | Sessão, autorização, auditoria e testes |
+| [Implantação](gitpagedocs/docs/versions/1.0.0/pt/deployment.md) | Docker Compose, variáveis e produção |
+
+Site: https://vidigal-code.github.io/invoice-generator-c/
+
+## Observações
+
+- Os dados do beneficiário do boleto (banco `999`) são fictícios. O boleto segue o leiaute FEBRABAN, mas não é registrado em banco.
+- O PDF é gerado com QuestPDF sob a licença Community; verifique os termos antes de uso comercial.

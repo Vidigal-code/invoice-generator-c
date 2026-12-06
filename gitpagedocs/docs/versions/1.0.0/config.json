@@ -52,56 +52,14 @@
   },
   "routes-md": [
     {
-      "id": 19,
-      "title": {
-        "pt": "Contexto e fluxos do projeto",
-        "en": "Project context and workflows",
-        "es": "Contexto y flujos del proyecto"
-      },
-      "path": {
-        "pt": "gitpagedocs/docs/versions/1.0.0/pt/project-guide.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/project-guide.md",
-        "es": "gitpagedocs/docs/versions/1.0.0/es/project-guide.md"
-      },
-      "fullscreenEnabled": true,
-      "RouteguideBrand": true,
-      "RouteGuideTags": [
-        "h1",
-        "h2",
-        "h3"
-      ]
-    },
-    {
-      "id": 20,
-      "title": {
-        "pt": "Referência do código",
-        "en": "Source reference",
-        "es": "Referencia del código"
-      },
-      "path": {
-        "pt": "gitpagedocs/docs/versions/1.0.0/pt/source-reference.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/source-reference.md",
-        "es": "gitpagedocs/docs/versions/1.0.0/es/source-reference.md"
-      },
-      "fullscreenEnabled": true,
-      "RouteguideBrand": true,
-      "RouteGuideTags": [
-        "h1",
-        "h2",
-        "h3"
-      ]
-    },
-    {
       "id": 1,
       "title": {
-        "pt": "Primeiros Passos",
-        "en": "Getting Started",
-        "es": "Primeros Pasos"
+        "pt": "Primeiros passos",
+        "en": "Getting started"
       },
       "description": {
-        "pt": "Primeiros Passos",
-        "en": "Getting Started",
-        "es": "Primeros Pasos"
+        "pt": "Visão geral do projeto e como executá-lo.",
+        "en": "Project overview and how to run it."
       },
       "titleCss": "font-size: 1.85rem; font-weight: 700;",
       "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
@@ -115,8 +73,7 @@
       "descriptionIsVisible": true,
       "path": {
         "pt": "gitpagedocs/docs/versions/1.0.0/pt/getting-started.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/getting-started.md",
-        "es": "gitpagedocs/docs/versions/1.0.0/es/getting-started.md"
+        "en": "gitpagedocs/docs/versions/1.0.0/en/getting-started.md"
       },
       "fullscreenEnabled": true,
       "marginTop": "",
@@ -136,14 +93,12 @@
     {
       "id": 2,
       "title": {
-        "pt": "Visão Geral da Arquitetura",
-        "en": "Architecture Overview",
-        "es": "Visión General de la Arquitectura"
+        "pt": "Escopo técnico",
+        "en": "Technical scope"
       },
       "description": {
-        "pt": "Visão Geral da Arquitetura",
-        "en": "Architecture Overview",
-        "es": "Visión General de la Arquitectura"
+        "pt": "Escopo da carteira de cobrança para o time de 7 desenvolvedores.",
+        "en": "Scope of the collection wallet for the team of 7 developers."
       },
       "titleCss": "font-size: 1.85rem; font-weight: 700;",
       "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
@@ -156,9 +111,8 @@
       "descriptionPosition": "center",
       "descriptionIsVisible": true,
       "path": {
-        "pt": "gitpagedocs/docs/versions/1.0.0/pt/architecture-overview.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/architecture-overview.md",
-        "es": "gitpagedocs/docs/versions/1.0.0/es/architecture-overview.md"
+        "pt": "gitpagedocs/docs/versions/1.0.0/pt/technical-scope.md",
+        "en": "gitpagedocs/docs/versions/1.0.0/en/technical-scope.md"
       },
       "fullscreenEnabled": true,
       "marginTop": "",
@@ -178,14 +132,12 @@
     {
       "id": 3,
       "title": {
-        "pt": "Regras de Negócio",
-        "en": "Business Rules",
-        "es": "Reglas de Negocio"
+        "pt": "Regras de negócio",
+        "en": "Business rules"
       },
       "description": {
-        "pt": "Regras de Negócio",
-        "en": "Business Rules",
-        "es": "Reglas de Negocio"
+        "pt": "Cálculo da dívida, acordo e boleto.",
+        "en": "Debt calculation, agreement and boleto."
       },
       "titleCss": "font-size: 1.85rem; font-weight: 700;",
       "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
@@ -199,8 +151,7 @@
       "descriptionIsVisible": true,
       "path": {
         "pt": "gitpagedocs/docs/versions/1.0.0/pt/business-rules.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/business-rules.md",
-        "es": "gitpagedocs/docs/versions/1.0.0/es/business-rules.md"
+        "en": "gitpagedocs/docs/versions/1.0.0/en/business-rules.md"
       },
       "fullscreenEnabled": true,
       "marginTop": "",
@@ -220,14 +171,12 @@
     {
       "id": 4,
       "title": {
-        "pt": "Referência da API",
-        "en": "API Reference",
-        "es": "Referencia de la API"
+        "pt": "Arquitetura",
+        "en": "Architecture"
       },
       "description": {
-        "pt": "Referência da API",
-        "en": "API Reference",
-        "es": "Referencia de la API"
+        "pt": "Estrutura, decisões e modelo de dados.",
+        "en": "Structure, decisions and data model."
       },
       "titleCss": "font-size: 1.85rem; font-weight: 700;",
       "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
@@ -240,9 +189,8 @@
       "descriptionPosition": "center",
       "descriptionIsVisible": true,
       "path": {
-        "pt": "gitpagedocs/docs/versions/1.0.0/pt/api-reference.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/api-reference.md",
-        "es": "gitpagedocs/docs/versions/1.0.0/es/api-reference.md"
+        "pt": "gitpagedocs/docs/versions/1.0.0/pt/architecture.md",
+        "en": "gitpagedocs/docs/versions/1.0.0/en/architecture.md"
       },
       "fullscreenEnabled": true,
       "marginTop": "",
@@ -262,14 +210,12 @@
     {
       "id": 5,
       "title": {
-        "pt": "Componentes do Frontend",
-        "en": "Frontend Components",
-        "es": "Componentes del Frontend"
+        "pt": "Referência da API",
+        "en": "API reference"
       },
       "description": {
-        "pt": "Componentes do Frontend",
-        "en": "Frontend Components",
-        "es": "Componentes del Frontend"
+        "pt": "Rotas, exemplos e códigos de resposta.",
+        "en": "Routes, examples and response codes."
       },
       "titleCss": "font-size: 1.85rem; font-weight: 700;",
       "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
@@ -282,9 +228,8 @@
       "descriptionPosition": "center",
       "descriptionIsVisible": true,
       "path": {
-        "pt": "gitpagedocs/docs/versions/1.0.0/pt/frontend-components.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/frontend-components.md",
-        "es": "gitpagedocs/docs/versions/1.0.0/es/frontend-components.md"
+        "pt": "gitpagedocs/docs/versions/1.0.0/pt/api-reference.md",
+        "en": "gitpagedocs/docs/versions/1.0.0/en/api-reference.md"
       },
       "fullscreenEnabled": true,
       "marginTop": "",
@@ -304,14 +249,12 @@
     {
       "id": 6,
       "title": {
-        "pt": "Guia de Deploy",
-        "en": "Deployment Guide",
-        "es": "Guía de Despliegue"
+        "pt": "Frontend",
+        "en": "Frontend"
       },
       "description": {
-        "pt": "Guia de Deploy",
-        "en": "Deployment Guide",
-        "es": "Guía de Despliegue"
+        "pt": "Portal Angular: telas, estrutura e execução.",
+        "en": "Angular portal: screens, structure and how to run it."
       },
       "titleCss": "font-size: 1.85rem; font-weight: 700;",
       "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
@@ -324,9 +267,8 @@
       "descriptionPosition": "center",
       "descriptionIsVisible": true,
       "path": {
-        "pt": "gitpagedocs/docs/versions/1.0.0/pt/deployment-guide.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/deployment-guide.md",
-        "es": "gitpagedocs/docs/versions/1.0.0/es/deployment-guide.md"
+        "pt": "gitpagedocs/docs/versions/1.0.0/pt/frontend.md",
+        "en": "gitpagedocs/docs/versions/1.0.0/en/frontend.md"
       },
       "fullscreenEnabled": true,
       "marginTop": "",
@@ -346,14 +288,12 @@
     {
       "id": 7,
       "title": {
-        "pt": "Esquema do BD",
-        "en": "Database Schema",
-        "es": "Esquema de BD"
+        "pt": "Segurança e qualidade",
+        "en": "Security and quality"
       },
       "description": {
-        "pt": "Esquema do BD",
-        "en": "Database Schema",
-        "es": "Esquema de BD"
+        "pt": "Sessão, autorização, auditoria, testes e análise estática.",
+        "en": "Session, authorization, audit, tests and static analysis."
       },
       "titleCss": "font-size: 1.85rem; font-weight: 700;",
       "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
@@ -366,9 +306,8 @@
       "descriptionPosition": "center",
       "descriptionIsVisible": true,
       "path": {
-        "pt": "gitpagedocs/docs/versions/1.0.0/pt/database-schema.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/database-schema.md",
-        "es": "gitpagedocs/docs/versions/1.0.0/es/database-schema.md"
+        "pt": "gitpagedocs/docs/versions/1.0.0/pt/security-and-quality.md",
+        "en": "gitpagedocs/docs/versions/1.0.0/en/security-and-quality.md"
       },
       "fullscreenEnabled": true,
       "marginTop": "",
@@ -388,14 +327,12 @@
     {
       "id": 8,
       "title": {
-        "pt": "Segurança e Auditoria",
-        "en": "Security & Audit",
-        "es": "Seguridad y Auditoria"
+        "pt": "Implantação e configuração",
+        "en": "Deployment and configuration"
       },
       "description": {
-        "pt": "Segurança e Auditoria",
-        "en": "Security & Audit",
-        "es": "Seguridad y Auditoria"
+        "pt": "Docker Compose, variáveis e cuidados de produção.",
+        "en": "Docker Compose, variables and production notes."
       },
       "titleCss": "font-size: 1.85rem; font-weight: 700;",
       "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
@@ -408,387 +345,8 @@
       "descriptionPosition": "center",
       "descriptionIsVisible": true,
       "path": {
-        "pt": "gitpagedocs/docs/versions/1.0.0/pt/security-and-audit.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/security-and-audit.md",
-        "es": "gitpagedocs/docs/versions/1.0.0/es/security-and-audit.md"
-      },
-      "fullscreenEnabled": true,
-      "marginTop": "",
-      "marginBottom": "",
-      "blockLink": true,
-      "browseAll": false,
-      "RouteguideBrand": true,
-      "RouteGuideSpeciFicbrand": [],
-      "RouteguideBrandPosition": "center",
-      "RouteguideBrandContainerTop": false,
-      "RouteGuideTags": [
-        "h1",
-        "h2",
-        "h3"
-      ]
-    },
-    {
-      "id": 9,
-      "title": {
-        "pt": "Mensageria e Filas",
-        "en": "Queue Management",
-        "es": "Mensajes y Colas"
-      },
-      "description": {
-        "pt": "Mensageria e Filas",
-        "en": "Queue Management",
-        "es": "Mensajes y Colas"
-      },
-      "titleCss": "font-size: 1.85rem; font-weight: 700;",
-      "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
-      "titleLightCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
-      "titlePosition": "center",
-      "titleIsVisible": true,
-      "descriptionCss": "font-size: 1.2rem; font-weight: 500;",
-      "descriptionDarkCss": "font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);",
-      "descriptionLightCss": "font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);",
-      "descriptionPosition": "center",
-      "descriptionIsVisible": true,
-      "path": {
-        "pt": "gitpagedocs/docs/versions/1.0.0/pt/queue-management.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/queue-management.md",
-        "es": "gitpagedocs/docs/versions/1.0.0/es/queue-management.md"
-      },
-      "fullscreenEnabled": true,
-      "marginTop": "",
-      "marginBottom": "",
-      "blockLink": true,
-      "browseAll": false,
-      "RouteguideBrand": true,
-      "RouteGuideSpeciFicbrand": [],
-      "RouteguideBrandPosition": "center",
-      "RouteguideBrandContainerTop": false,
-      "RouteGuideTags": [
-        "h1",
-        "h2",
-        "h3"
-      ]
-    },
-    {
-      "id": 10,
-      "title": {
-        "pt": "Detalhes Backend",
-        "en": "Backend Details",
-        "es": "Detalles Backend"
-      },
-      "description": {
-        "pt": "Detalhes Backend",
-        "en": "Backend Details",
-        "es": "Detalles Backend"
-      },
-      "titleCss": "font-size: 1.85rem; font-weight: 700;",
-      "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
-      "titleLightCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
-      "titlePosition": "center",
-      "titleIsVisible": true,
-      "descriptionCss": "font-size: 1.2rem; font-weight: 500;",
-      "descriptionDarkCss": "font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);",
-      "descriptionLightCss": "font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);",
-      "descriptionPosition": "center",
-      "descriptionIsVisible": true,
-      "path": {
-        "pt": "gitpagedocs/docs/versions/1.0.0/pt/backend-details.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/backend-details.md",
-        "es": "gitpagedocs/docs/versions/1.0.0/es/backend-details.md"
-      },
-      "fullscreenEnabled": true,
-      "marginTop": "",
-      "marginBottom": "",
-      "blockLink": true,
-      "browseAll": false,
-      "RouteguideBrand": true,
-      "RouteGuideSpeciFicbrand": [],
-      "RouteguideBrandPosition": "center",
-      "RouteguideBrandContainerTop": false,
-      "RouteGuideTags": [
-        "h1",
-        "h2",
-        "h3"
-      ]
-    },
-    {
-      "id": 11,
-      "title": {
-        "pt": "Detalhes Frontend",
-        "en": "Frontend Details",
-        "es": "Detalles Frontend"
-      },
-      "description": {
-        "pt": "Detalhes Frontend",
-        "en": "Frontend Details",
-        "es": "Detalles Frontend"
-      },
-      "titleCss": "font-size: 1.85rem; font-weight: 700;",
-      "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
-      "titleLightCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
-      "titlePosition": "center",
-      "titleIsVisible": true,
-      "descriptionCss": "font-size: 1.2rem; font-weight: 500;",
-      "descriptionDarkCss": "font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);",
-      "descriptionLightCss": "font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);",
-      "descriptionPosition": "center",
-      "descriptionIsVisible": true,
-      "path": {
-        "pt": "gitpagedocs/docs/versions/1.0.0/pt/frontend-details.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/frontend-details.md",
-        "es": "gitpagedocs/docs/versions/1.0.0/es/frontend-details.md"
-      },
-      "fullscreenEnabled": true,
-      "marginTop": "",
-      "marginBottom": "",
-      "blockLink": true,
-      "browseAll": false,
-      "RouteguideBrand": true,
-      "RouteGuideSpeciFicbrand": [],
-      "RouteguideBrandPosition": "center",
-      "RouteguideBrandContainerTop": false,
-      "RouteGuideTags": [
-        "h1",
-        "h2",
-        "h3"
-      ]
-    },
-    {
-      "id": 12,
-      "title": {
-        "pt": "Infraestrutura",
-        "en": "Infrastructure",
-        "es": "Infraestructura"
-      },
-      "description": {
-        "pt": "Infraestrutura",
-        "en": "Infrastructure",
-        "es": "Infraestructura"
-      },
-      "titleCss": "font-size: 1.85rem; font-weight: 700;",
-      "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
-      "titleLightCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
-      "titlePosition": "center",
-      "titleIsVisible": true,
-      "descriptionCss": "font-size: 1.2rem; font-weight: 500;",
-      "descriptionDarkCss": "font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);",
-      "descriptionLightCss": "font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);",
-      "descriptionPosition": "center",
-      "descriptionIsVisible": true,
-      "path": {
-        "pt": "gitpagedocs/docs/versions/1.0.0/pt/infrastructure-services.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/infrastructure-services.md",
-        "es": "gitpagedocs/docs/versions/1.0.0/es/infrastructure-services.md"
-      },
-      "fullscreenEnabled": true,
-      "marginTop": "",
-      "marginBottom": "",
-      "blockLink": true,
-      "browseAll": false,
-      "RouteguideBrand": true,
-      "RouteGuideSpeciFicbrand": [],
-      "RouteguideBrandPosition": "center",
-      "RouteguideBrandContainerTop": false,
-      "RouteGuideTags": [
-        "h1",
-        "h2",
-        "h3"
-      ]
-    },
-    {
-      "id": 13,
-      "title": {
-        "pt": "Aplicação e CQRS",
-        "en": "Application & CQRS",
-        "es": "Aplicación y CQRS"
-      },
-      "description": {
-        "pt": "Aplicação e CQRS",
-        "en": "Application & CQRS",
-        "es": "Aplicación y CQRS"
-      },
-      "titleCss": "font-size: 1.85rem; font-weight: 700;",
-      "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
-      "titleLightCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
-      "titlePosition": "center",
-      "titleIsVisible": true,
-      "descriptionCss": "font-size: 1.2rem; font-weight: 500;",
-      "descriptionDarkCss": "font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);",
-      "descriptionLightCss": "font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);",
-      "descriptionPosition": "center",
-      "descriptionIsVisible": true,
-      "path": {
-        "pt": "gitpagedocs/docs/versions/1.0.0/pt/application-cqrs.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/application-cqrs.md",
-        "es": "gitpagedocs/docs/versions/1.0.0/es/application-cqrs.md"
-      },
-      "fullscreenEnabled": true,
-      "marginTop": "",
-      "marginBottom": "",
-      "blockLink": true,
-      "browseAll": false,
-      "RouteguideBrand": true,
-      "RouteGuideSpeciFicbrand": [],
-      "RouteguideBrandPosition": "center",
-      "RouteguideBrandContainerTop": false,
-      "RouteGuideTags": [
-        "h1",
-        "h2",
-        "h3"
-      ]
-    },
-    {
-      "id": 14,
-      "title": {
-        "pt": "CI/CD e Deploy",
-        "en": "CI/CD Deployment",
-        "es": "CI/CD y Despliegue"
-      },
-      "description": {
-        "pt": "CI/CD e Deploy",
-        "en": "CI/CD Deployment",
-        "es": "CI/CD y Despliegue"
-      },
-      "titleCss": "font-size: 1.85rem; font-weight: 700;",
-      "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
-      "titleLightCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
-      "titlePosition": "center",
-      "titleIsVisible": true,
-      "descriptionCss": "font-size: 1.2rem; font-weight: 500;",
-      "descriptionDarkCss": "font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);",
-      "descriptionLightCss": "font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);",
-      "descriptionPosition": "center",
-      "descriptionIsVisible": true,
-      "path": {
-        "pt": "gitpagedocs/docs/versions/1.0.0/pt/ci-cd-deployment.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/ci-cd-deployment.md",
-        "es": "gitpagedocs/docs/versions/1.0.0/es/ci-cd-deployment.md"
-      },
-      "fullscreenEnabled": true,
-      "marginTop": "",
-      "marginBottom": "",
-      "blockLink": true,
-      "browseAll": false,
-      "RouteguideBrand": true,
-      "RouteGuideSpeciFicbrand": [],
-      "RouteguideBrandPosition": "center",
-      "RouteguideBrandContainerTop": false,
-      "RouteGuideTags": [
-        "h1",
-        "h2",
-        "h3"
-      ]
-    },
-    {
-      "id": 15,
-      "title": {
-        "pt": "Entidades de Domínio",
-        "en": "Domain Entities",
-        "es": "Entidades de Dominio"
-      },
-      "description": {
-        "pt": "Entidades de Domínio",
-        "en": "Domain Entities",
-        "es": "Entidades de Dominio"
-      },
-      "titleCss": "font-size: 1.85rem; font-weight: 700;",
-      "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
-      "titleLightCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
-      "titlePosition": "center",
-      "titleIsVisible": true,
-      "descriptionCss": "font-size: 1.2rem; font-weight: 500;",
-      "descriptionDarkCss": "font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);",
-      "descriptionLightCss": "font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);",
-      "descriptionPosition": "center",
-      "descriptionIsVisible": true,
-      "path": {
-        "pt": "gitpagedocs/docs/versions/1.0.0/pt/domain-entities.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/domain-entities.md",
-        "es": "gitpagedocs/docs/versions/1.0.0/es/domain-entities.md"
-      },
-      "fullscreenEnabled": true,
-      "marginTop": "",
-      "marginBottom": "",
-      "blockLink": true,
-      "browseAll": false,
-      "RouteguideBrand": true,
-      "RouteGuideSpeciFicbrand": [],
-      "RouteguideBrandPosition": "center",
-      "RouteguideBrandContainerTop": false,
-      "RouteGuideTags": [
-        "h1",
-        "h2",
-        "h3"
-      ]
-    },
-    {
-      "id": 16,
-      "title": {
-        "pt": "Ambiente Local",
-        "en": "Local Environments",
-        "es": "Entorno Local"
-      },
-      "description": {
-        "pt": "Ambiente Local",
-        "en": "Local Environments",
-        "es": "Entorno Local"
-      },
-      "titleCss": "font-size: 1.85rem; font-weight: 700;",
-      "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
-      "titleLightCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
-      "titlePosition": "center",
-      "titleIsVisible": true,
-      "descriptionCss": "font-size: 1.2rem; font-weight: 500;",
-      "descriptionDarkCss": "font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);",
-      "descriptionLightCss": "font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);",
-      "descriptionPosition": "center",
-      "descriptionIsVisible": true,
-      "path": {
-        "pt": "gitpagedocs/docs/versions/1.0.0/pt/local-environments.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/local-environments.md",
-        "es": "gitpagedocs/docs/versions/1.0.0/es/local-environments.md"
-      },
-      "fullscreenEnabled": true,
-      "marginTop": "",
-      "marginBottom": "",
-      "blockLink": true,
-      "browseAll": false,
-      "RouteguideBrand": true,
-      "RouteGuideSpeciFicbrand": [],
-      "RouteguideBrandPosition": "center",
-      "RouteguideBrandContainerTop": false,
-      "RouteGuideTags": [
-        "h1",
-        "h2",
-        "h3"
-      ]
-    },
-    {
-      "id": 17,
-      "title": {
-        "pt": "Estado do Frontend",
-        "en": "State Management",
-        "es": "Estado Frontend"
-      },
-      "description": {
-        "pt": "Estado do Frontend",
-        "en": "State Management",
-        "es": "Estado Frontend"
-      },
-      "titleCss": "font-size: 1.85rem; font-weight: 700;",
-      "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
-      "titleLightCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
-      "titlePosition": "center",
-      "titleIsVisible": true,
-      "descriptionCss": "font-size: 1.2rem; font-weight: 500;",
-      "descriptionDarkCss": "font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);",
-      "descriptionLightCss": "font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);",
-      "descriptionPosition": "center",
-      "descriptionIsVisible": true,
-      "path": {
-        "pt": "gitpagedocs/docs/versions/1.0.0/pt/state-management.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/state-management.md",
-        "es": "gitpagedocs/docs/versions/1.0.0/es/state-management.md"
+        "pt": "gitpagedocs/docs/versions/1.0.0/pt/deployment.md",
+        "en": "gitpagedocs/docs/versions/1.0.0/en/deployment.md"
       },
       "fullscreenEnabled": true,
       "marginTop": "",
@@ -811,13 +369,11 @@
       "id": 18,
       "title": {
         "pt": "Codigo fonte",
-        "en": "Source code",
-        "es": "Codigo fuente"
+        "en": "Source code"
       },
       "description": {
         "pt": "Explore a arvore do repositorio, navegue por pastas e visualize arquivos diretamente na documentacao.",
-        "en": "Explore the repository tree, browse folders, and preview files directly inside the documentation.",
-        "es": "Explora el arbol del repositorio, navega por carpetas y previsualiza archivos directamente en la documentacion."
+        "en": "Explore the repository tree, browse folders, and preview files directly inside the documentation."
       },
       "titleCss": "font-size: 1.85rem; font-weight: 700;",
       "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
@@ -844,288 +400,91 @@
   ],
   "menus-header-md": [
     {
-      "id": 19,
-      "pt": {
-        "title": "Contexto e fluxos do projeto",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/project-guide.md"
-      },
-      "en": {
-        "title": "Project context and workflows",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/project-guide.md"
-      },
-      "es": {
-        "title": "Contexto y flujos del proyecto",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/project-guide.md"
-      }
-    },
-    {
-      "id": 20,
-      "pt": {
-        "title": "Referência do código",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/source-reference.md"
-      },
-      "en": {
-        "title": "Source reference",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/source-reference.md"
-      },
-      "es": {
-        "title": "Referencia del código",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/source-reference.md"
-      }
-    },
-    {
       "id": 1,
       "pt": {
-        "title": "Primeiros Passos",
+        "title": "Primeiros passos",
         "path-click": "gitpagedocs/docs/versions/1.0.0/pt/getting-started.md"
       },
       "en": {
-        "title": "Getting Started",
+        "title": "Getting started",
         "path-click": "gitpagedocs/docs/versions/1.0.0/en/getting-started.md"
-      },
-      "es": {
-        "title": "Primeros Pasos",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/getting-started.md"
       }
     },
     {
       "id": 2,
       "pt": {
-        "title": "Visão Geral",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/architecture-overview.md"
+        "title": "Escopo técnico",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/technical-scope.md"
       },
       "en": {
-        "title": "Architecture Overview",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/architecture-overview.md"
-      },
-      "es": {
-        "title": "Visión General",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/architecture-overview.md"
+        "title": "Technical scope",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/en/technical-scope.md"
       }
     },
     {
       "id": 3,
       "pt": {
-        "title": "Regras de Negócio",
+        "title": "Regras de negócio",
         "path-click": "gitpagedocs/docs/versions/1.0.0/pt/business-rules.md"
       },
       "en": {
-        "title": "Business Rules",
+        "title": "Business rules",
         "path-click": "gitpagedocs/docs/versions/1.0.0/en/business-rules.md"
-      },
-      "es": {
-        "title": "Reglas de Negocio",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/business-rules.md"
       }
     },
     {
       "id": 4,
       "pt": {
-        "title": "Referência da API",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/api-reference.md"
+        "title": "Arquitetura",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/architecture.md"
       },
       "en": {
-        "title": "API Reference",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/api-reference.md"
-      },
-      "es": {
-        "title": "Referencia de la API",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/api-reference.md"
+        "title": "Architecture",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/en/architecture.md"
       }
     },
     {
       "id": 5,
       "pt": {
-        "title": "Frontend",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/frontend-components.md"
+        "title": "Referência da API",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/api-reference.md"
       },
       "en": {
-        "title": "Frontend",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/frontend-components.md"
-      },
-      "es": {
-        "title": "Frontend",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/frontend-components.md"
+        "title": "API reference",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/en/api-reference.md"
       }
     },
     {
       "id": 6,
       "pt": {
-        "title": "Deploy",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/deployment-guide.md"
+        "title": "Frontend",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/frontend.md"
       },
       "en": {
-        "title": "Deploy",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/deployment-guide.md"
-      },
-      "es": {
-        "title": "Deploy",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/deployment-guide.md"
+        "title": "Frontend",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/en/frontend.md"
       }
     },
     {
       "id": 7,
       "pt": {
-        "title": "BD",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/database-schema.md"
+        "title": "Segurança e qualidade",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/security-and-quality.md"
       },
       "en": {
-        "title": "DB Schema",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/database-schema.md"
-      },
-      "es": {
-        "title": "BD",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/database-schema.md"
+        "title": "Security and quality",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/en/security-and-quality.md"
       }
     },
     {
       "id": 8,
       "pt": {
-        "title": "Segurança",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/security-and-audit.md"
+        "title": "Implantação e configuração",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/deployment.md"
       },
       "en": {
-        "title": "Security",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/security-and-audit.md"
-      },
-      "es": {
-        "title": "Seguridad",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/security-and-audit.md"
-      }
-    },
-    {
-      "id": 9,
-      "pt": {
-        "title": "Filas/RMQ",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/queue-management.md"
-      },
-      "en": {
-        "title": "Queues",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/queue-management.md"
-      },
-      "es": {
-        "title": "Colas RMQ",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/queue-management.md"
-      }
-    },
-    {
-      "id": 10,
-      "pt": {
-        "title": "Detalhes Backend",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/backend-details.md"
-      },
-      "en": {
-        "title": "Backend Details",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/backend-details.md"
-      },
-      "es": {
-        "title": "Detalles Backend",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/backend-details.md"
-      }
-    },
-    {
-      "id": 11,
-      "pt": {
-        "title": "Detalhes Frontend",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/frontend-details.md"
-      },
-      "en": {
-        "title": "Frontend Details",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/frontend-details.md"
-      },
-      "es": {
-        "title": "Detalles Frontend",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/frontend-details.md"
-      }
-    },
-    {
-      "id": 12,
-      "pt": {
-        "title": "Infraestrutura",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/infrastructure-services.md"
-      },
-      "en": {
-        "title": "Infrastructure",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/infrastructure-services.md"
-      },
-      "es": {
-        "title": "Infraestructura",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/infrastructure-services.md"
-      }
-    },
-    {
-      "id": 13,
-      "pt": {
-        "title": "App e CQRS",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/application-cqrs.md"
-      },
-      "en": {
-        "title": "App & CQRS",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/application-cqrs.md"
-      },
-      "es": {
-        "title": "Aplicación CQRS",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/application-cqrs.md"
-      }
-    },
-    {
-      "id": 14,
-      "pt": {
-        "title": "CI/CD/Deploy",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/ci-cd-deployment.md"
-      },
-      "en": {
-        "title": "CI/CD/Deploy",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/ci-cd-deployment.md"
-      },
-      "es": {
-        "title": "CI/CD/Deploy",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/ci-cd-deployment.md"
-      }
-    },
-    {
-      "id": 15,
-      "pt": {
-        "title": "Dominio",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/domain-entities.md"
-      },
-      "en": {
-        "title": "Domain Entities",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/domain-entities.md"
-      },
-      "es": {
-        "title": "Dominio",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/domain-entities.md"
-      }
-    },
-    {
-      "id": 16,
-      "pt": {
-        "title": "Ambiente Local",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/local-environments.md"
-      },
-      "en": {
-        "title": "Local Env",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/local-environments.md"
-      },
-      "es": {
-        "title": "Ambiente Local",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/local-environments.md"
-      }
-    },
-    {
-      "id": 17,
-      "pt": {
-        "title": "Estado Frontend",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/state-management.md"
-      },
-      "en": {
-        "title": "State Mgmt",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/en/state-management.md"
-      },
-      "es": {
-        "title": "Estado Frontend",
-        "path-click": "gitpagedocs/docs/versions/1.0.0/es/state-management.md"
+        "title": "Deployment and configuration",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/en/deployment.md"
       }
     }
   ],
@@ -1138,10 +497,6 @@
       },
       "en": {
         "title": "Source code",
-        "path-click": "page:18"
-      },
-      "es": {
-        "title": "Codigo fuente",
         "path-click": "page:18"
       }
     }

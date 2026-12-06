@@ -1,64 +1,154 @@
 # Referência da API
 
-Aplicação de contratos de cobrança, cálculo de dívida, negociação de acordos e emissão de documentos de parcelas. O backend é C#/.NET, apesar do sufixo -c. Boletos e códigos gerados têm caráter demonstrativo: a formalização não registra cobrança em banco nem confirma pagamento bancário.
+Base: `/api`. Formato JSON em *camelCase*; enumerações como texto; datas `yyyy-MM-dd`; instantes em UTC (ISO 8601).
 
-## Fluxo e casos de falha
+Em desenvolvimento, a especificação OpenAPI fica em `/openapi/v1.json` e a interface interativa em `/swagger`.
 
-1. Cadastro → validação de senha/usuário → hash de senha → login → JWT e cookie HttpOnly/Secure/SameSite=Strict. O login também devolve Token no JSON. Controllers e ContractAccessService aplicam papéis e acesso ao contrato. Administração de usuários e contratos fica em AdminPanel; o catálogo HTTP está na referência.
+## Autenticação
 
-2. Contrato → parcelas → cálculo por carteira. Para cada parcela, diasEmAtraso=max(0, dataReferência-dataVencimento); multa=principal×percentual/100 apenas se atrasada; juros=principal×(taxaMensal/100/diasPorMês)×diasEmAtraso. As taxas vêm de AppSettings; diasPorMês recai em 30 quando inválido. CurrentValue soma principal, multa e juros. A query usa cache e respeita acesso ao contrato.
+A sessão é mantida em cookie `HttpOnly`. Todas as rotas exigem sessão, exceto login, cadastro e `/health`.
 
-3. Formalização valida de 1 a 24 parcelas, adquire Redis formalize:{contractId} por 45 segundos, verifica acesso e acordo ativo. Trava indisponível retorna 409; acordo ativo retorna 400. Gera Agreement e Billets, divide o valor com arredondamento a duas casas e vencimentos em intervalos de 30 dias. QuestPDF gera PDFs no próprio handler, antes da publicação do evento.
+| Método | Rota | Descrição | Respostas |
+|--------|------|-----------|-----------|
+| POST | `/api/auth/login` | Entra com e‑mail ou usuário e senha | 200, 401 |
+| POST | `/api/auth/register` | Cadastra usuário do portal | 201, 400, 409 |
+| POST | `/api/auth/logout` | Encerra a sessão | 204 |
+| GET | `/api/auth/me` | Usuário da sessão | 200, 401 |
 
-4. Cada PDF segue ao adaptador de armazenamento; se o upload falha, o handler grava uma URL mock. O contrato muda para Negotiated e publica AgreementFormalizedEvent. O consumer invalida o cache de dívida e grava idem:agreement:{id} no Redis por 30 dias; ele não gera os PDFs. A consulta de boleto verifica acesso e tenta recuperar o PDF, com fallback HTML conforme o serviço.
+```json
+POST /api/auth/login
+{ "email": "admin", "password": "********" }
 
-5. GenericRepository.AddAsync e UpdateAsync chamam SaveChangesAsync imediatamente. Agreement é persistido antes do loop de PDFs, cada Billet após seu upload e o contrato antes do evento. Não há transação envolvendo a formalização inteira; uma falha intermediária pode deixar acordo ou parcelas parciais. Confira o estado persistido antes de tentar novamente.
-
-| Método e caminho | Declaração |
-| --- | --- |
-| `DELETE /api/Contracts/{id:guid}` | [backend/API/Controllers/ContractsController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/ContractsController.cs) |
-| `GET /api/AdminPanel/agreement-actions` | [backend/API/Controllers/AdminPanelController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/AdminPanelController.cs) |
-| `GET /api/AdminPanel/audit-logs` | [backend/API/Controllers/AdminPanelController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/AdminPanelController.cs) |
-| `GET /api/AdminPanel/login-events` | [backend/API/Controllers/AdminPanelController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/AdminPanelController.cs) |
-| `GET /api/AdminPanel/logs` | [backend/API/Controllers/AdminPanelController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/AdminPanelController.cs) |
-| `GET /api/AdminPanel/roles` | [backend/API/Controllers/AdminPanelController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/AdminPanelController.cs) |
-| `GET /api/AdminPanel/users` | [backend/API/Controllers/AdminPanelController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/AdminPanelController.cs) |
-| `GET /api/Agreements/history` | [backend/API/Controllers/AgreementsController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/AgreementsController.cs) |
-| `GET /api/Billets/{billetId}/pdf` | [backend/API/Controllers/BilletsController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/BilletsController.cs) |
-| `GET /api/Contracts/{id:guid}/history` | [backend/API/Controllers/ContractsController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/ContractsController.cs) |
-| `GET /api/Contracts/{id:guid}` | [backend/API/Controllers/ContractsController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/ContractsController.cs) |
-| `GET /api/Contracts` | [backend/API/Controllers/ContractsController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/ContractsController.cs) |
-| `GET /api/Debt/{contractId}/calculate` | [backend/API/Controllers/DebtController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/DebtController.cs) |
-| `POST /api/AdminPanel/users/{id:guid}/reset-password` | [backend/API/Controllers/AdminPanelController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/AdminPanelController.cs) |
-| `POST /api/Agreements` | [backend/API/Controllers/AgreementsController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/AgreementsController.cs) |
-| `POST /api/Auth/login` | [backend/API/Controllers/AuthController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/AuthController.cs) |
-| `POST /api/Auth/register` | [backend/API/Controllers/AuthController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/AuthController.cs) |
-| `POST /api/Contracts` | [backend/API/Controllers/ContractsController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/ContractsController.cs) |
-| `PUT /api/AdminPanel/users/{id:guid}` | [backend/API/Controllers/AdminPanelController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/AdminPanelController.cs) |
-| `PUT /api/Contracts/{id:guid}` | [backend/API/Controllers/ContractsController.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/API/Controllers/ContractsController.cs) |
-
-## Exemplo de requisição
-
-```http
-POST /api/Agreements HTTP/1.1
-Authorization: Bearer <access-token>
-Content-Type: application/json
-
-{"contractId":"00000000-0000-4000-8000-000000000001","negotiatedValue":1200.00,"installmentsCount":12}
+200
+{ "id": "…", "username": "admin", "email": "admin@example.com", "role": "Admin" }
 ```
 
-## Arquivos relacionados
+## Contratos
 
-- [backend/Application/Commands/CreateAgreementCommandHandler.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/Application/Commands/CreateAgreementCommandHandler.cs)
-- [backend/Application/Consumers/AgreementFormalizedConsumer.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/Application/Consumers/AgreementFormalizedConsumer.cs)
-- [backend/Application/Debt/InvoiceGeneratorCDebtCalculationStrategy.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/Application/Debt/InvoiceGeneratorCDebtCalculationStrategy.cs)
-- [backend/Application/Services/Contracts/ContractAccessService.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/Application/Services/Contracts/ContractAccessService.cs)
-- [backend/Application/Queries/GetBilletPdfQueryHandler.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/Application/Queries/GetBilletPdfQueryHandler.cs)
-- [backend/Infrastructure/Configuration/AppSettings.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/Infrastructure/Configuration/AppSettings.cs)
-- [docker-compose.yml](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/docker-compose.yml)
-- [backend/Infrastructure/Repositories/GenericRepository.cs](https://github.com/Vidigal-code/invoice-generator-c/blob/b1c5e2caf2d2a95fb06005b0d61d64792950207c/backend/Infrastructure/Repositories/GenericRepository.cs)
+| Método | Rota | Perfil | Descrição |
+|--------|------|--------|-----------|
+| GET | `/api/contracts?search=&status=&page=&pageSize=` | qualquer | Lista contratos visíveis ao usuário |
+| GET | `/api/contracts/{id}` | qualquer | Contrato e parcelas |
+| GET | `/api/contracts/{id}/debt` | qualquer | Dívida atualizada e condições de negociação |
+| GET | `/api/contracts/{id}/history` | Admin | Trilha de auditoria do contrato |
+| POST | `/api/contracts` | Admin | Cadastra contrato com parcelas mensais iguais |
+| PUT | `/api/contracts/{id}` | Admin | Altera número, devedor, documento e titular |
+| DELETE | `/api/contracts/{id}` | Admin | Cancela o contrato |
 
-## Navegação
+```json
+GET /api/contracts/{id}/debt
 
-- [Project guide](?menu=pt&lang=pt&id=19)
-- [Source reference](?menu=pt&lang=pt&id=20)
+{
+  "contractNumber": "CT-2026-0001",
+  "debtorName": "Ana Souza Lima",
+  "portfolio": "Standard",
+  "referenceDate": "2026-06-15",
+  "rulesVersion": "2026.1",
+  "penaltyPercent": 2,
+  "monthlyInterestPercent": 1,
+  "principalAmount": 2000.00,
+  "penaltyAmount": 20.00,
+  "interestAmount": 10.00,
+  "totalAmount": 2030.00,
+  "installments": [
+    { "number": 1, "dueDate": "2026-05-16", "principal": 1000.00, "daysOverdue": 30, "penalty": 20.00, "interest": 10.00, "total": 1030.00 }
+  ],
+  "terms": {
+    "maxInstallments": 12,
+    "minInstallmentAmount": 50,
+    "minFirstDueDate": "2026-06-15",
+    "maxFirstDueDate": "2026-06-25",
+    "discountTiers": [ { "maxInstallments": 1, "chargesDiscountPercent": 50 } ]
+  }
+}
+```
+
+## Acordos
+
+| Método | Rota | Descrição | Respostas |
+|--------|------|-----------|-----------|
+| POST | `/api/agreements/simulation` | Simula sem gravar | 200, 404, 422 |
+| POST | `/api/agreements` | Formaliza o acordo | 201, 404, 409, 422 |
+| GET | `/api/agreements?page=&pageSize=` | Lista acordos visíveis | 200 |
+| GET | `/api/agreements/{id}` | Acordo, memória de cálculo e boletos | 200, 404 |
+
+```json
+POST /api/agreements
+{
+  "contractId": "…",
+  "installmentsCount": 3,
+  "firstDueDate": "2026-06-20",
+  "expectedTotalAmount": 2024.00
+}
+
+201
+{
+  "id": "…",
+  "contractNumber": "CT-2026-0001",
+  "status": "Active",
+  "principalAmount": 2000.00,
+  "penaltyAmount": 20.00,
+  "interestAmount": 10.00,
+  "discountAmount": 6.00,
+  "totalAmount": 2024.00,
+  "items": [ … ],
+  "billets": [
+    { "id": 1, "number": 1, "dueDate": "2026-06-20", "amount": 674.68, "status": "Pending",
+      "digitableLine": "99990.00111 70000.000003 01001.234507 1 14830000067468" }
+  ]
+}
+```
+
+`expectedTotalAmount` é opcional. Quando enviado e diferente do total recalculado, a resposta é 409.
+
+## Boletos
+
+| Método | Rota | Descrição | Respostas |
+|--------|------|-----------|-----------|
+| GET | `/api/billets/{id}/pdf` | Boleto em PDF (`application/pdf`) | 200, 404, 422 |
+
+## Administração
+
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| GET | `/api/admin/users?search=&page=&pageSize=` | Lista usuários |
+| PUT | `/api/admin/users/{id}` | Altera usuário, e‑mail, perfil e situação |
+| POST | `/api/admin/users/{id}/reset-password` | Define nova senha |
+| GET | `/api/admin/audit-logs?entityName=&entityId=&action=&page=&pageSize=` | Trilha de auditoria |
+
+Todas exigem o perfil `Admin`.
+
+## Paginação
+
+`page` começa em 1; `pageSize` vai de 1 a 100.
+
+```json
+{ "items": [ … ], "total": 42, "page": 1, "pageSize": 20 }
+```
+
+## Erros
+
+Padrão *Problem Details* (RFC 9457), `application/problem+json`:
+
+```json
+{
+  "title": "Unprocessable Entity",
+  "status": 422,
+  "detail": "O contrato não está apto à negociação.",
+  "traceId": "00-…"
+}
+```
+
+| Código | Significado |
+|--------|-------------|
+| 400 | Entrada inválida; `errors` traz as mensagens por campo |
+| 401 | Sem sessão ou credenciais inválidas |
+| 403 | Perfil sem permissão |
+| 404 | Recurso inexistente ou fora do alcance do usuário |
+| 409 | Conflito: duplicidade, acordo já ativo ou simulação desatualizada |
+| 422 | Regra de negócio violada |
+| 429 | Limite de requisições excedido |
+
+## Saúde
+
+`GET /health` responde 200 quando a API alcança o banco.
