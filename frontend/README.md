@@ -1,8 +1,11 @@
 # Frontend
 
-Portal Angular 21 da carteira de cobrança. · *Angular 21 portal for the collection wallet.*
+## 🇧🇷 Descrição em Português
 
-## Português
+<details>
+<summary><strong>Ver detalhes</strong></summary>
+
+Portal Angular 21 da carteira de cobrança.
 
 ```bash
 npm ci
@@ -18,7 +21,14 @@ npm run build
 
 Requer Node.js 22. Detalhes em [Frontend](../gitpagedocs/docs/versions/1.0.0/pt/frontend.md).
 
-## English
+</details>
+
+## 🇺🇸 English Description
+
+<details>
+<summary><strong>View details</strong></summary>
+
+Angular 21 portal for the collection wallet.
 
 ```bash
 npm ci
@@ -33,3 +43,5 @@ npm run build
 - `src/tests`: unit and integration tests.
 
 Requires Node.js 22. Details in [Frontend](../gitpagedocs/docs/versions/1.0.0/en/frontend.md).
+
+</details>

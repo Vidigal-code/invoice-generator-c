@@ -4,7 +4,8 @@
     "defaultLanguage": "en",
     "languages": {
       "en": true,
-      "pt": true
+      "pt": true,
+      "es": true
     },
     "HideThemeSelector": true,
     "ThemeDefault": "oceanic-dark",
@@ -38,23 +39,28 @@
       "labels": {
         "pages": {
           "en": "Pages",
-          "pt": "Páginas"
+          "pt": "Páginas",
+          "es": "Páginas"
         },
         "first": {
           "en": "First page",
-          "pt": "Primeira página"
+          "pt": "Primeira página",
+          "es": "Primera página"
         },
         "previous": {
           "en": "Previous page",
-          "pt": "Página anterior"
+          "pt": "Página anterior",
+          "es": "Página anterior"
         },
         "next": {
           "en": "Next page",
-          "pt": "Próxima página"
+          "pt": "Próxima página",
+          "es": "Página siguiente"
         },
         "last": {
           "en": "Last page",
-          "pt": "Última página"
+          "pt": "Última página",
+          "es": "Última página"
         }
       }
     },
@@ -363,7 +369,8 @@
         "type": "youtube",
         "title": {
           "pt": "Youtube",
-          "en": "Youtube"
+          "en": "Youtube",
+          "es": "Youtube"
         }
       },
       {
@@ -371,7 +378,8 @@
         "type": "spotify",
         "title": {
           "pt": "Spotify",
-          "en": "Spotify"
+          "en": "Spotify",
+          "es": "Spotify"
         }
       }
     ],
@@ -391,12 +399,14 @@
     },
     "supportedLanguages": [
       "en",
-      "pt"
+      "pt",
+      "es"
     ],
     "langmenu": {
       "pt": {
         "pt": "Portugues",
         "en": "Ingles",
+        "es": "Espanhol",
         "footerLabel": "Projeto",
         "menuOpen": "Menu",
         "menuClose": "Fechar",
@@ -511,6 +521,7 @@
       "en": {
         "pt": "Portuguese",
         "en": "English",
+        "es": "Spanish",
         "footerLabel": "Project",
         "menuOpen": "Menu",
         "menuClose": "Close",
@@ -621,6 +632,121 @@
         "docsAccessBlockPopupDesc": "You'll need the password again on your next visit.",
         "docsAccessBlockConfirmBtn": "Yes, block",
         "docsAccessBlockCancelBtn": "Cancel"
+      },
+      "es": {
+        "pt": "Portugués",
+        "en": "Inglés",
+        "es": "Español",
+        "footerLabel": "Proyecto",
+        "menuOpen": "Menú",
+        "menuClose": "Cerrar",
+        "showMenu": "Abrir menú",
+        "hideMenu": "Cerrar menú",
+        "quickNavigation": "Ctrl+K",
+        "searchOwnerLabel": "Usuario (ej.: Vidigal-code)",
+        "searchRepoLabel": "Repositorio (ej.: git-page-link-create)",
+        "searchButtonLabel": "Buscar",
+        "typeToNavigate": "Escriba para navegar...",
+        "noNavigationResults": "Ningún resultado de navegación.",
+        "focusMode": "Modo enfoque",
+        "versionLinksLabel": "Enlaces del repositorio",
+        "titleHeaderMenuMd": "Markdown",
+        "titleHeaderMenuVideo": "Video",
+        "titleHeaderMenuAudio": "Audio",
+        "titleHeaderMenuHtml": "Páginas",
+        "lastUpdateVersionLabel": "Última versión de actualización",
+        "darkMode": "Modo oscuro",
+        "lightMode": "Modo claro",
+        "blockMenuOnNavActive": "Bloquear el menú en la navegación",
+        "blockMenuOnNavInactive": "Permitir el menú en la navegación",
+        "audioPlayLabel": "Reproducir música de fondo",
+        "audioPauseLabel": "Pausar música de fondo",
+        "audioPlaylistTitle": "Elegir pista",
+        "audioPlaylistDescription": "Seleccione una pista de la lista para reproducirla.",
+        "audioPopoverNowPlaying": "Reproduciendo",
+        "audioPopoverRestart": "Reiniciar",
+        "audioPopoverLoopOn": "Activar repetición",
+        "audioPopoverLoopOff": "Desactivar repetición",
+        "audioPopoverSource": "Archivo",
+        "audioPopoverStatusPlaying": "Reproduciendo",
+        "audioPopoverStatusPaused": "En pausa",
+        "audioPopoverStatusLoopOn": "Repetición activada",
+        "audioPopoverStatusLoopOff": "Repetición desactivada",
+        "titleHeaderMenuSourceViewer": "Código fuente",
+        "sourceViewerBranchLabel": "Rama",
+        "sourceViewerFilterLabel": "Filtrar archivos",
+        "sourceViewerClearLabel": "Limpiar",
+        "sourceViewerLoadingTree": "Cargando el árbol del repositorio...",
+        "sourceViewerLoadingFile": "Cargando archivo...",
+        "sourceViewerNotFound": "No se encontró el repositorio, la rama o el árbol de código.",
+        "sourceViewerFileError": "No se pudo cargar el archivo.",
+        "sourceViewerEmpty": "No se encontraron entradas.",
+        "sourceViewerSelectFile": "Seleccione un archivo",
+        "sourceViewerPreview": "Vista previa",
+        "sourceViewerCode": "Código",
+        "sourceViewerEntryHint": "Explore los archivos de un repositorio sin abrir la documentación.",
+        "sourceViewerEntryAction": "Abrir el visor de código",
+        "aiChatTitle": "Asistente de IA",
+        "aiChatPlaceholder": "Pregunte sobre la documentación...",
+        "aiChatConfigTitle": "Configurar IA",
+        "aiChatConfigDesc": "Ingrese su clave de API para activar el chat.",
+        "aiChatClearDataBtn": "Borrar datos locales",
+        "aiChatSendBtn": "Enviar",
+        "aiChatSaveStartBtn": "Guardar e iniciar la conversación",
+        "aiChatAttachAriaLabel": "Adjuntar archivo de audio o imagen",
+        "aiChatAttachedFilesLabel": "archivo(s) adjunto(s)",
+        "aiChatRemoveAttachmentBtn": "Quitar",
+        "aiChatCancelResponseLabel": "Cancelar respuesta",
+        "aiChatOpenBtnAriaLabel": "Abrir chat de IA",
+        "aiChatCloseBtnAriaLabel": "Cerrar chat",
+        "aiChatSystemPrompt": "You are the official AI documentation assistant for the '{headerName}' project. Your primary role is to answer questions strictly related to the project's documentation, configurations (like config.json), and markdown files located in the 'gitpagedocs' directory. Be highly professional and helpful.\n\nIMPORTANT: You MUST address the user and respond EXCLUSIVELY in the following language: {language}.\n\nHere is the raw content of the active page the user is currently looking at:\n[Page ID]: {pageId}\n[Hidden Current Context Content]:\n{rawContent}",
+        "aiChatEmptyStateGreeting": "¡Hola! Soy el asistente de inteligencia artificial de esta documentación. Puede hacerme preguntas sobre el contenido o buscar un término en toda la documentación. ¿En qué puedo ayudarle hoy?",
+        "aiChatDisclaimer": "La IA puede cometer errores. Verifique siempre la información.",
+        "aiChatPasswordCreateDesc": "Cree una contraseña local para cifrar sus claves de API.",
+        "aiChatPasswordUnlockDesc": "Escriba su contraseña local para desbloquear.",
+        "aiChatPasswordPlaceholder": "Contraseña local",
+        "aiChatCreatePasswordBtn": "Crear contraseña",
+        "aiChatUnlockBtn": "Desbloquear",
+        "aiChatWrongPassword": "Contraseña incorrecta.",
+        "aiChatLockBtn": "Bloquear",
+        "aiChatResetBtn": "¿Olvidó la contraseña?",
+        "aiChatResetPopupTitle": "¿Restablecer la contraseña?",
+        "aiChatResetPopupDesc": "Esto borra todas las claves de API guardadas y la contraseña local. Creará una nueva contraseña la próxima vez.",
+        "aiChatResetConfirmBtn": "Sí, restablecer",
+        "aiChatResetCancelBtn": "Cancelar",
+        "aiChatProviderLabel": "Proveedor:",
+        "aiChatApiKeyLabel": "Clave de API (deje en blanco para IA local):",
+        "aiChatProviderOpenAI": "OpenAI (GPT-4o-mini)",
+        "aiChatProviderClaude": "Anthropic Claude (3.5 Sonnet)",
+        "aiChatProviderGemini": "Google Gemini (1.5 Flash)",
+        "aiChatProviderOllama": "Ollama Network (Local LLMs)",
+        "aiChatEmptyPageContent": "Ninguna página activa compatible.",
+        "aiChatNoPageId": "Sin página",
+        "aiChatOllamaUrlLabel": "URL de la API de Ollama (deje en blanco para local)",
+        "aiChatClearChatPopupTitle": "¿Borrar la conversación?",
+        "aiChatClearChatPopupDesc": "Esto borrará todo el historial actual del chat. Esta acción no se puede deshacer.",
+        "aiChatClearChatConfirmBtn": "Sí, borrar",
+        "aiChatClearChatCancelBtn": "Cancelar",
+        "aiChatClearDataPopupTitle": "¿Borrar todos los datos?",
+        "aiChatClearDataPopupDesc": "Esto borrará todos los chats y las claves de API locales. El chat de IA se cerrará.",
+        "aiChatClearDataConfirmBtn": "Sí, borrar todo",
+        "aiChatClearDataCancelBtn": "Cancelar",
+        "aiChatUserLabel": "Usted",
+        "aiChatApiError": "Ocurrió un error de conexión con la API.",
+        "aiChatError401": "Clave de acceso inválida o proveedor no autorizado.",
+        "aiChatError429": "Límite de solicitudes excedido. Inténtelo de nuevo más tarde.",
+        "aiChatError500": "Ocurrió un error interno en el servidor del modelo de IA.",
+        "aiChatErrorGeneric": "Ocurrió un error inesperado al comunicarse con la IA.",
+        "docsAccessGateTitle": "Documentación protegida",
+        "docsAccessGateDescription": "Escriba la contraseña o la clave privada para acceder a la documentación.",
+        "docsAccessInputPlaceholder": "Contraseña o clave privada",
+        "docsAccessUnlockBtn": "Desbloquear",
+        "docsAccessWrongCredential": "Contraseña o clave incorrecta.",
+        "docsAccessLockTooltip": "Bloquear la documentación",
+        "docsAccessBlockPopupTitle": "¿Bloquear la documentación?",
+        "docsAccessBlockPopupDesc": "Necesitará la contraseña de nuevo en su próxima visita.",
+        "docsAccessBlockConfirmBtn": "Sí, bloquear",
+        "docsAccessBlockCancelBtn": "Cancelar"
       }
     }
   },
@@ -655,47 +781,57 @@
     "notFound": {
       "title": {
         "pt": "Pagina nao encontrada",
-        "en": "Page not found"
+        "en": "Page not found",
+        "es": "Página no encontrada"
       },
       "description": {
         "pt": "A pagina de documentacao solicitada nao existe neste contexto de repositorio.",
-        "en": "The requested documentation page does not exist in this repository context."
+        "en": "The requested documentation page does not exist in this repository context.",
+        "es": "La página de documentación solicitada no existe en este contexto de repositorio."
       },
       "returnHome": {
         "pt": "Voltar para inicio",
-        "en": "Return Home"
+        "en": "Return Home",
+        "es": "Volver al inicio"
       }
     },
     "navigation": {
       "previous": {
         "pt": "Voltar",
-        "en": "Previous"
+        "en": "Previous",
+        "es": "Anterior"
       },
       "next": {
         "pt": "Proximo",
-        "en": "Next"
+        "en": "Next",
+        "es": "Siguiente"
       },
       "menuOpen": {
         "pt": "Menu",
-        "en": "Menu"
+        "en": "Menu",
+        "es": "Menú"
       },
       "menuClose": {
         "pt": "Fechar",
-        "en": "Close"
+        "en": "Close",
+        "es": "Cerrar"
       },
       "browsePrev": {
         "pt": "Anterior",
-        "en": "Previous"
+        "en": "Previous",
+        "es": "Anterior"
       },
       "browseNext": {
         "pt": "Proximo",
-        "en": "Next"
+        "en": "Next",
+        "es": "Siguiente"
       }
     },
     "footer": {
       "footerLabel": {
         "pt": "Projeto",
-        "en": "Project"
+        "en": "Project",
+        "es": "Proyecto"
       }
     }
   }

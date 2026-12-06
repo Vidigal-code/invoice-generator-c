@@ -1,8 +1,11 @@
 # Backend
 
-API ASP.NET Core (.NET 10) da carteira de cobrança. · *ASP.NET Core (.NET 10) API for the collection wallet.*
+## 🇧🇷 Descrição em Português
 
-## Português
+<details>
+<summary><strong>Ver detalhes</strong></summary>
+
+API ASP.NET Core (.NET 10) da carteira de cobrança.
 
 ```text
 src/InvoiceGenerator.Api/
@@ -22,7 +25,14 @@ dotnet test
 
 A conexão com o banco e o administrador inicial vêm de *user secrets* ou variáveis de ambiente (`ConnectionStrings__Default`, `Seed__Admin__*`). Veja o [README principal](../README.md) e a [arquitetura](../gitpagedocs/docs/versions/1.0.0/pt/architecture.md).
 
-## English
+</details>
+
+## 🇺🇸 English Description
+
+<details>
+<summary><strong>View details</strong></summary>
+
+ASP.NET Core (.NET 10) API for the collection wallet.
 
 ```text
 src/InvoiceGenerator.Api/
@@ -40,4 +50,6 @@ dotnet run --project src/InvoiceGenerator.Api   # http://localhost:5283 · /swag
 dotnet test
 ```
 
-The database connection and the initial administrator come from user secrets or environment variables (`ConnectionStrings__Default`, `Seed__Admin__*`). See the [main README](../README.en.md) and the [architecture](../gitpagedocs/docs/versions/1.0.0/en/architecture.md).
+The database connection and the initial administrator come from user secrets or environment variables (`ConnectionStrings__Default`, `Seed__Admin__*`). See the [main README](../README.md) and the [architecture](../gitpagedocs/docs/versions/1.0.0/en/architecture.md).
+
+</details>

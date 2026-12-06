@@ -152,4 +152,4 @@ A estimativa assume regras de carteira já definidas pelo negócio e dados de co
 - Testes de unidade e de integração passando na esteira.
 - Compilação sem avisos; *quality gate* do SonarQube aprovado.
 - Sem segredos no código; configuração documentada.
-- Documentação atualizada em português e inglês.
+- Documentação atualizada em português, inglês e espanhol.

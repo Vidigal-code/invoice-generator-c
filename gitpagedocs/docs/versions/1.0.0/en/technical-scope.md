@@ -152,4 +152,4 @@ The estimate assumes wallet rules already defined by the business and contract d
 - Unit and integration tests passing in the pipeline.
 - Build without warnings; SonarQube quality gate passed.
 - No secrets in the code; configuration documented.
-- Documentation updated in Portuguese and English.
+- Documentation updated in Portuguese, English and Spanish.

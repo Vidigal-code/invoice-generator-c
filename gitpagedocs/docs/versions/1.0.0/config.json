@@ -55,11 +55,13 @@
       "id": 1,
       "title": {
         "pt": "Primeiros passos",
-        "en": "Getting started"
+        "en": "Getting started",
+        "es": "Primeros pasos"
       },
       "description": {
         "pt": "Visão geral do projeto e como executá-lo.",
-        "en": "Project overview and how to run it."
+        "en": "Project overview and how to run it.",
+        "es": "Visión general del proyecto y cómo ejecutarlo."
       },
       "titleCss": "font-size: 1.85rem; font-weight: 700;",
       "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
@@ -73,7 +75,8 @@
       "descriptionIsVisible": true,
       "path": {
         "pt": "gitpagedocs/docs/versions/1.0.0/pt/getting-started.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/getting-started.md"
+        "en": "gitpagedocs/docs/versions/1.0.0/en/getting-started.md",
+        "es": "gitpagedocs/docs/versions/1.0.0/es/getting-started.md"
       },
       "fullscreenEnabled": true,
       "marginTop": "",
@@ -94,11 +97,13 @@
       "id": 2,
       "title": {
         "pt": "Escopo técnico",
-        "en": "Technical scope"
+        "en": "Technical scope",
+        "es": "Alcance técnico"
       },
       "description": {
         "pt": "Escopo da carteira de cobrança para o time de 7 desenvolvedores.",
-        "en": "Scope of the collection wallet for the team of 7 developers."
+        "en": "Scope of the collection wallet for the team of 7 developers.",
+        "es": "Alcance de la cartera de cobranza para el equipo de 7 desarrolladores."
       },
       "titleCss": "font-size: 1.85rem; font-weight: 700;",
       "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
@@ -112,7 +117,8 @@
       "descriptionIsVisible": true,
       "path": {
         "pt": "gitpagedocs/docs/versions/1.0.0/pt/technical-scope.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/technical-scope.md"
+        "en": "gitpagedocs/docs/versions/1.0.0/en/technical-scope.md",
+        "es": "gitpagedocs/docs/versions/1.0.0/es/technical-scope.md"
       },
       "fullscreenEnabled": true,
       "marginTop": "",
@@ -133,11 +139,13 @@
       "id": 3,
       "title": {
         "pt": "Regras de negócio",
-        "en": "Business rules"
+        "en": "Business rules",
+        "es": "Reglas de negocio"
       },
       "description": {
         "pt": "Cálculo da dívida, acordo e boleto.",
-        "en": "Debt calculation, agreement and boleto."
+        "en": "Debt calculation, agreement and boleto.",
+        "es": "Cálculo de la deuda, acuerdo y boleto."
       },
       "titleCss": "font-size: 1.85rem; font-weight: 700;",
       "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
@@ -151,7 +159,8 @@
       "descriptionIsVisible": true,
       "path": {
         "pt": "gitpagedocs/docs/versions/1.0.0/pt/business-rules.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/business-rules.md"
+        "en": "gitpagedocs/docs/versions/1.0.0/en/business-rules.md",
+        "es": "gitpagedocs/docs/versions/1.0.0/es/business-rules.md"
       },
       "fullscreenEnabled": true,
       "marginTop": "",
@@ -172,11 +181,13 @@
       "id": 4,
       "title": {
         "pt": "Arquitetura",
-        "en": "Architecture"
+        "en": "Architecture",
+        "es": "Arquitectura"
       },
       "description": {
         "pt": "Estrutura, decisões e modelo de dados.",
-        "en": "Structure, decisions and data model."
+        "en": "Structure, decisions and data model.",
+        "es": "Estructura, decisiones y modelo de datos."
       },
       "titleCss": "font-size: 1.85rem; font-weight: 700;",
       "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
@@ -190,7 +201,8 @@
       "descriptionIsVisible": true,
       "path": {
         "pt": "gitpagedocs/docs/versions/1.0.0/pt/architecture.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/architecture.md"
+        "en": "gitpagedocs/docs/versions/1.0.0/en/architecture.md",
+        "es": "gitpagedocs/docs/versions/1.0.0/es/architecture.md"
       },
       "fullscreenEnabled": true,
       "marginTop": "",
@@ -211,11 +223,13 @@
       "id": 5,
       "title": {
         "pt": "Referência da API",
-        "en": "API reference"
+        "en": "API reference",
+        "es": "Referencia de la API"
       },
       "description": {
         "pt": "Rotas, exemplos e códigos de resposta.",
-        "en": "Routes, examples and response codes."
+        "en": "Routes, examples and response codes.",
+        "es": "Rutas, ejemplos y códigos de respuesta."
       },
       "titleCss": "font-size: 1.85rem; font-weight: 700;",
       "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
@@ -229,7 +243,8 @@
       "descriptionIsVisible": true,
       "path": {
         "pt": "gitpagedocs/docs/versions/1.0.0/pt/api-reference.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/api-reference.md"
+        "en": "gitpagedocs/docs/versions/1.0.0/en/api-reference.md",
+        "es": "gitpagedocs/docs/versions/1.0.0/es/api-reference.md"
       },
       "fullscreenEnabled": true,
       "marginTop": "",
@@ -250,11 +265,13 @@
       "id": 6,
       "title": {
         "pt": "Frontend",
-        "en": "Frontend"
+        "en": "Frontend",
+        "es": "Frontend"
       },
       "description": {
         "pt": "Portal Angular: telas, estrutura e execução.",
-        "en": "Angular portal: screens, structure and how to run it."
+        "en": "Angular portal: screens, structure and how to run it.",
+        "es": "Portal Angular: pantallas, estructura y ejecución."
       },
       "titleCss": "font-size: 1.85rem; font-weight: 700;",
       "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
@@ -268,7 +285,8 @@
       "descriptionIsVisible": true,
       "path": {
         "pt": "gitpagedocs/docs/versions/1.0.0/pt/frontend.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/frontend.md"
+        "en": "gitpagedocs/docs/versions/1.0.0/en/frontend.md",
+        "es": "gitpagedocs/docs/versions/1.0.0/es/frontend.md"
       },
       "fullscreenEnabled": true,
       "marginTop": "",
@@ -289,11 +307,13 @@
       "id": 7,
       "title": {
         "pt": "Segurança e qualidade",
-        "en": "Security and quality"
+        "en": "Security and quality",
+        "es": "Seguridad y calidad"
       },
       "description": {
         "pt": "Sessão, autorização, auditoria, testes e análise estática.",
-        "en": "Session, authorization, audit, tests and static analysis."
+        "en": "Session, authorization, audit, tests and static analysis.",
+        "es": "Sesión, autorización, auditoría, pruebas y análisis estático."
       },
       "titleCss": "font-size: 1.85rem; font-weight: 700;",
       "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
@@ -307,7 +327,8 @@
       "descriptionIsVisible": true,
       "path": {
         "pt": "gitpagedocs/docs/versions/1.0.0/pt/security-and-quality.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/security-and-quality.md"
+        "en": "gitpagedocs/docs/versions/1.0.0/en/security-and-quality.md",
+        "es": "gitpagedocs/docs/versions/1.0.0/es/security-and-quality.md"
       },
       "fullscreenEnabled": true,
       "marginTop": "",
@@ -328,11 +349,13 @@
       "id": 8,
       "title": {
         "pt": "Implantação e configuração",
-        "en": "Deployment and configuration"
+        "en": "Deployment and configuration",
+        "es": "Despliegue y configuración"
       },
       "description": {
         "pt": "Docker Compose, variáveis e cuidados de produção.",
-        "en": "Docker Compose, variables and production notes."
+        "en": "Docker Compose, variables and production notes.",
+        "es": "Docker Compose, variables y cuidados de producción."
       },
       "titleCss": "font-size: 1.85rem; font-weight: 700;",
       "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
@@ -346,7 +369,8 @@
       "descriptionIsVisible": true,
       "path": {
         "pt": "gitpagedocs/docs/versions/1.0.0/pt/deployment.md",
-        "en": "gitpagedocs/docs/versions/1.0.0/en/deployment.md"
+        "en": "gitpagedocs/docs/versions/1.0.0/en/deployment.md",
+        "es": "gitpagedocs/docs/versions/1.0.0/es/deployment.md"
       },
       "fullscreenEnabled": true,
       "marginTop": "",
@@ -369,11 +393,13 @@
       "id": 18,
       "title": {
         "pt": "Codigo fonte",
-        "en": "Source code"
+        "en": "Source code",
+        "es": "Código fuente"
       },
       "description": {
         "pt": "Explore a arvore do repositorio, navegue por pastas e visualize arquivos diretamente na documentacao.",
-        "en": "Explore the repository tree, browse folders, and preview files directly inside the documentation."
+        "en": "Explore the repository tree, browse folders, and preview files directly inside the documentation.",
+        "es": "Explore el árbol del repositorio, navegue por las carpetas y visualice los archivos directamente en la documentación."
       },
       "titleCss": "font-size: 1.85rem; font-weight: 700;",
       "titleDarkCss": "font-size: 1.85rem; font-weight: 700; color: var(--text);",
@@ -408,6 +434,10 @@
       "en": {
         "title": "Getting started",
         "path-click": "gitpagedocs/docs/versions/1.0.0/en/getting-started.md"
+      },
+      "es": {
+        "title": "Primeros pasos",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/es/getting-started.md"
       }
     },
     {
@@ -419,6 +449,10 @@
       "en": {
         "title": "Technical scope",
         "path-click": "gitpagedocs/docs/versions/1.0.0/en/technical-scope.md"
+      },
+      "es": {
+        "title": "Alcance técnico",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/es/technical-scope.md"
       }
     },
     {
@@ -430,6 +464,10 @@
       "en": {
         "title": "Business rules",
         "path-click": "gitpagedocs/docs/versions/1.0.0/en/business-rules.md"
+      },
+      "es": {
+        "title": "Reglas de negocio",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/es/business-rules.md"
       }
     },
     {
@@ -441,6 +479,10 @@
       "en": {
         "title": "Architecture",
         "path-click": "gitpagedocs/docs/versions/1.0.0/en/architecture.md"
+      },
+      "es": {
+        "title": "Arquitectura",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/es/architecture.md"
       }
     },
     {
@@ -452,6 +494,10 @@
       "en": {
         "title": "API reference",
         "path-click": "gitpagedocs/docs/versions/1.0.0/en/api-reference.md"
+      },
+      "es": {
+        "title": "Referencia de la API",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/es/api-reference.md"
       }
     },
     {
@@ -463,6 +509,10 @@
       "en": {
         "title": "Frontend",
         "path-click": "gitpagedocs/docs/versions/1.0.0/en/frontend.md"
+      },
+      "es": {
+        "title": "Frontend",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/es/frontend.md"
       }
     },
     {
@@ -474,6 +524,10 @@
       "en": {
         "title": "Security and quality",
         "path-click": "gitpagedocs/docs/versions/1.0.0/en/security-and-quality.md"
+      },
+      "es": {
+        "title": "Seguridad y calidad",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/es/security-and-quality.md"
       }
     },
     {
@@ -485,6 +539,10 @@
       "en": {
         "title": "Deployment and configuration",
         "path-click": "gitpagedocs/docs/versions/1.0.0/en/deployment.md"
+      },
+      "es": {
+        "title": "Despliegue y configuración",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/es/deployment.md"
       }
     }
   ],
@@ -497,6 +555,10 @@
       },
       "en": {
         "title": "Source code",
+        "path-click": "page:18"
+      },
+      "es": {
+        "title": "Código fuente",
         "path-click": "page:18"
       }
     }
