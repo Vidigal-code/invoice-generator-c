@@ -1,0 +1,32 @@
+<div class="table-container">
+    <table class="data-table">
+        <caption>Registros de auditoria</caption>
+        <thead>
+            <tr>
+                <th scope="col">Data</th>
+                <th scope="col">Usuário</th>
+                <th scope="col">Ação</th>
+                <th scope="col">Entidade</th>
+                <th scope="col">Detalhes</th>
+                <th scope="col">IP</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (log of logs(); track log.id) {
+            <tr>
+                <td>{{ log.occurredAt | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+                <td>{{ log.username ?? '—' }}</td>
+                <td>{{ actionLabels[log.action] ?? log.action }}</td>
+                <td>
+                    {{ entityLabels[log.entityName] ?? log.entityName }}
+                    @if (log.entityId) {
+                    <br /><span class="mono">{{ log.entityId }}</span>
+                    }
+                </td>
+                <td class="mono wrap">{{ log.details ?? '—' }}</td>
+                <td class="mono">{{ log.ipAddress ?? '—' }}</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

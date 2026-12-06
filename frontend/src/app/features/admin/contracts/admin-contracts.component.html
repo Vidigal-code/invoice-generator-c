@@ -1,0 +1,86 @@
+<form class="filter-bar" [formGroup]="filters" (ngSubmit)="search()">
+    <mat-form-field appearance="outline" class="filter-field" subscriptSizing="dynamic">
+        <mat-label>Buscar por número, devedor ou documento</mat-label>
+        <input matInput formControlName="search" />
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="filter-field" subscriptSizing="dynamic">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status" (selectionChange)="search()">
+            <mat-option value="">Todos</mat-option>
+            @for (status of statuses; track status) {
+            <mat-option [value]="status">{{ statusLabels[status] }}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+    <button mat-stroked-button type="submit">
+        <mat-icon aria-hidden="true">search</mat-icon> Buscar
+    </button>
+    <button mat-flat-button color="primary" type="button" (click)="openCreate()">
+        <mat-icon aria-hidden="true">add</mat-icon> Novo contrato
+    </button>
+</form>
+
+@if (loading()) {
+<div class="loading-state" role="status">
+    <mat-spinner diameter="28" />
+    <span>Carregando contratos...</span>
+</div>
+} @else if (contracts().items.length === 0) {
+<div class="empty-state">
+    <mat-icon aria-hidden="true">inbox</mat-icon>
+    <p>Nenhum contrato encontrado.</p>
+</div>
+} @else {
+<div class="table-container">
+    <table class="data-table">
+        <caption>Contratos</caption>
+        <thead>
+            <tr>
+                <th scope="col">Número</th>
+                <th scope="col">Carteira</th>
+                <th scope="col">Devedor</th>
+                <th scope="col">Documento</th>
+                <th scope="col">Responsável</th>
+                <th scope="col" class="numeric">Valor original</th>
+                <th scope="col">Status</th>
+                <th scope="col">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (contract of contracts().items; track contract.id) {
+            <tr>
+                <td class="mono">{{ contract.contractNumber }}</td>
+                <td>{{ walletLabels[contract.portfolio] }}</td>
+                <td>{{ contract.debtorName }}</td>
+                <td class="mono">{{ contract.debtorDocument }}</td>
+                <td>{{ contract.ownerUsername ?? '—' }}</td>
+                <td class="numeric">{{ contract.originalValue | currency:'BRL' }}</td>
+                <td>
+                    <span class="status-badge" [class]="'status-' + contract.status.toLowerCase()">
+                        {{ statusLabels[contract.status] }}
+                    </span>
+                </td>
+                <td>
+                    <button mat-icon-button type="button" (click)="openHistory(contract)" matTooltip="Histórico"
+                        [attr.aria-label]="'Histórico do contrato ' + contract.contractNumber">
+                        <mat-icon>history</mat-icon>
+                    </button>
+                    <button mat-icon-button type="button" (click)="openEdit(contract)" matTooltip="Editar"
+                        [attr.aria-label]="'Editar contrato ' + contract.contractNumber">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-icon-button type="button" (click)="cancel(contract)" matTooltip="Cancelar contrato"
+                        [disabled]="contract.status === 'Cancelled'"
+                        [attr.aria-label]="'Cancelar contrato ' + contract.contractNumber">
+                        <mat-icon>cancel</mat-icon>
+                    </button>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+}
+<mat-paginator [length]="contracts().total" [pageIndex]="contracts().page - 1" [pageSize]="contracts().pageSize"
+    [pageSizeOptions]="[10, 20, 50]" (page)="onPage($event)" aria-label="Paginação de contratos"
+    showFirstLastButtons />

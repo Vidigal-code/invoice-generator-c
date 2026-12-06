@@ -1,5 +1,5 @@
 @import '@angular/material/prebuilt-themes/indigo-pink.css';
-@import './styles/responsive-shell';
+@import './styles/panels';
 
 
 :root {
@@ -71,6 +71,19 @@ body {
     color: var(--text-primary);
     transition: background-color 0.3s ease, color 0.3s ease;
     overflow-x: hidden;
+}
+
+.mat-drawer-container,
+.mat-drawer-content {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+}
+
+.mat-mdc-paginator {
+    --mat-paginator-container-background-color: transparent;
+    --mat-paginator-container-text-color: var(--text-secondary);
+    --mat-paginator-enabled-icon-color: var(--text-secondary);
+    --mat-paginator-disabled-icon-color: var(--border-color);
 }
 
 
@@ -254,8 +267,7 @@ body.dark-theme .cdk-overlay-pane .mat-mdc-select-panel {
 }
 
 body.dark-theme .cdk-overlay-pane .mat-datepicker-content,
-body.dark-theme .cdk-overlay-pane .mat-mdc-datepicker-content,
-body.dark-theme .cdk-overlay-pane .contract-create-datepicker-panel {
+body.dark-theme .cdk-overlay-pane .mat-mdc-datepicker-content {
     background: #1c2333 !important;
     color: #e6edf3 !important;
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -309,38 +321,6 @@ body.dark-theme .mdc-text-field--outlined .mdc-notched-outline__trailing {
 body.dark-theme .mat-mdc-form-field-label,
 body.dark-theme .mdc-floating-label {
     color: #8b949e !important;
-}
-
-.flex-centered {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-}
-
-.page-shell {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-
-    >.page-body {
-        flex: 1;
-    }
-}
-
-.content-area {
-    flex: 1;
-    padding: 24px 16px;
-    overflow-y: auto;
-    overflow-x: hidden;
-}
-
-@media (max-width: 768px) {
-    .content-area {
-        padding: 12px 8px;
-        overflow-x: auto;
-    }
 }
 
 .mat-mdc-dialog-container .mdc-dialog__surface {
@@ -545,19 +525,6 @@ body.dark-theme {
     }
 }
 
-body.dark-theme app-dashboard .page-title,
-body.dark-theme app-dashboard h1.page-title {
-    color: #111 !important;
-}
-
-body.dark-theme app-dashboard .page-subtitle {
-    color: #444 !important;
-}
-
-body.dark-theme app-dashboard .title-icon {
-    color: var(--accent-color) !important;
-}
-
 body.dark-theme .mat-drawer,
 body.dark-theme .mat-sidenav,
 body.dark-theme .mat-drawer-inner-container {
@@ -567,7 +534,6 @@ body.dark-theme .mat-drawer-inner-container {
 
 body.dark-theme .mat-drawer-inner-container .mat-toolbar.sidenav-header,
 body.dark-theme .mat-drawer-inner-container .sidenav-header {
-    background-color: #003087 !important;
     background: #003087 !important;
     color: #fff !important;
 }
@@ -578,15 +544,13 @@ body.dark-theme .mat-drawer-inner-container .sidenav-header span,
 body.dark-theme .mat-drawer-inner-container .sidenav-header mat-icon {
     background-color: transparent !important;
     color: #fff !important;
-    --mdc-theme-text-primary-on-background: #fff;
+    --mat-theme-text-primary-on-background: #fff;
 }
 
 body.dark-theme .mat-drawer-inner-container .mat-mdc-nav-list .mat-mdc-list-item {
-    --mdc-list-list-item-label-text-color: #e6edf3;
-    --mdc-list-list-item-hover-label-text-color: #fff;
-    --mdc-list-list-item-focus-label-text-color: #e6edf3;
     --mat-list-list-item-label-text-color: #e6edf3;
     --mat-list-list-item-hover-label-text-color: #fff;
+    --mat-list-list-item-focus-label-text-color: #e6edf3;
     color: #e6edf3 !important;
     background-color: transparent !important;
 }

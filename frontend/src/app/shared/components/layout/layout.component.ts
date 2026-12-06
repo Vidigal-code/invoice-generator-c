@@ -1,47 +1,50 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule, Router } from '@angular/router';
-import { AppState } from '../../../state/app.state';
-import { ThemeService } from '../../../core/services/theme.service';
-import { MatToolbarModule } from '@angular/material/toolbar';
-import { MatSidenavModule } from '@angular/material/sidenav';
-import { MatIconModule } from '@angular/material/icon';
-import { MatListModule } from '@angular/material/list';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { MatListModule } from '@angular/material/list';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { FooterComponent } from '../ui/footer/footer.component';
 import { APP_DISPLAY_NAME } from '../../../core/constants/app-branding.constants';
+import { AuthService } from '../../../core/services/auth.service';
+import { SessionService } from '../../../core/services/session.service';
+import { ThemeService } from '../../../core/services/theme.service';
+import { FooterComponent } from '../ui/footer/footer.component';
 
 @Component({
   selector: 'app-layout',
-  standalone: true,
   imports: [
-    CommonModule, RouterModule,
-    MatToolbarModule, MatSidenavModule, MatIconModule,
-    MatListModule, MatButtonModule, MatDividerModule, MatTooltipModule,
+    RouterLink,
+    RouterOutlet,
+    MatToolbarModule,
+    MatSidenavModule,
+    MatIconModule,
+    MatListModule,
+    MatButtonModule,
+    MatDividerModule,
+    MatTooltipModule,
     FooterComponent
   ],
   templateUrl: './layout.component.html',
-  styleUrl: './layout.component.css',
+  styleUrl: './layout.component.css'
 })
-export class LayoutComponent implements OnInit {
-  appState = inject(AppState);
-  router = inject(Router);
-  themeService = inject(ThemeService);
+export class LayoutComponent {
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+  private readonly theme = inject(ThemeService);
 
+  readonly session = inject(SessionService);
   readonly appTitle = APP_DISPLAY_NAME;
+  readonly isDarkMode = this.theme.isDarkMode;
 
-  get isDarkMode() { return this.themeService.isDarkMode(); }
-
-  ngOnInit() { }
-
-  toggleTheme() {
-    this.themeService.toggleTheme();
+  toggleTheme(): void {
+    this.theme.toggleTheme();
   }
 
-  logout() {
-    this.appState.logout();
-    this.router.navigate(['/login']);
+  logout(): void {
+    const goToLogin = () => void this.router.navigate(['/login']);
+    this.auth.logout().subscribe({ next: goToLogin, error: goToLogin });
   }
 }

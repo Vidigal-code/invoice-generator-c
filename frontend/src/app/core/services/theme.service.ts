@@ -1,18 +1,22 @@
-import { Injectable, signal } from '@angular/core';
+
+import { Injectable, inject, signal, DOCUMENT } from '@angular/core';
+
+const THEME_KEY = 'theme';
+const DARK_CLASS = 'dark-theme';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
-    public isDarkMode = signal<boolean>(localStorage.getItem('theme') !== 'light');
+  private readonly document = inject(DOCUMENT);
 
-    toggleTheme() {
-        this.isDarkMode.set(!this.isDarkMode());
-        const theme = this.isDarkMode() ? 'dark' : 'light';
-        localStorage.setItem('theme', theme);
+  readonly isDarkMode = signal(localStorage.getItem(THEME_KEY) !== 'light');
 
-        if (this.isDarkMode()) {
-            document.body.classList.add('dark-theme');
-        } else {
-            document.body.classList.remove('dark-theme');
-        }
-    }
+  applyStoredTheme(): void {
+    this.document.body.classList.toggle(DARK_CLASS, this.isDarkMode());
+  }
+
+  toggleTheme(): void {
+    this.isDarkMode.update(dark => !dark);
+    localStorage.setItem(THEME_KEY, this.isDarkMode() ? 'dark' : 'light');
+    this.applyStoredTheme();
+  }
 }

@@ -1,0 +1,66 @@
+<form class="filter-bar" [formGroup]="filters" (ngSubmit)="search()">
+    <mat-form-field appearance="outline" class="filter-field" subscriptSizing="dynamic">
+        <mat-label>Buscar por usuário ou e-mail</mat-label>
+        <input matInput formControlName="search" />
+    </mat-form-field>
+    <button mat-stroked-button type="submit">
+        <mat-icon aria-hidden="true">search</mat-icon> Buscar
+    </button>
+</form>
+
+@if (loading()) {
+<div class="loading-state" role="status">
+    <mat-spinner diameter="28" />
+    <span>Carregando usuários...</span>
+</div>
+} @else if (users().items.length === 0) {
+<div class="empty-state">
+    <mat-icon aria-hidden="true">people_outline</mat-icon>
+    <p>Nenhum usuário encontrado.</p>
+</div>
+} @else {
+<div class="table-container">
+    <table class="data-table">
+        <caption>Usuários</caption>
+        <thead>
+            <tr>
+                <th scope="col">Usuário</th>
+                <th scope="col">E-mail</th>
+                <th scope="col">Perfil</th>
+                <th scope="col">Situação</th>
+                <th scope="col">Cadastro</th>
+                <th scope="col">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (user of users().items; track user.id) {
+            <tr>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ roleLabels[user.role] }}</td>
+                <td>
+                    <span class="status-badge" [class.status-active]="user.isActive"
+                        [class.status-cancelled]="!user.isActive">
+                        {{ user.isActive ? 'Ativo' : 'Inativo' }}
+                    </span>
+                </td>
+                <td>{{ user.createdAt | date:'dd/MM/yyyy' }}</td>
+                <td>
+                    <button mat-icon-button type="button" (click)="openEdit(user)" matTooltip="Editar usuário"
+                        [attr.aria-label]="'Editar usuário ' + user.username">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-icon-button type="button" (click)="openResetPassword(user)"
+                        matTooltip="Redefinir senha" [attr.aria-label]="'Redefinir senha de ' + user.username">
+                        <mat-icon>lock_reset</mat-icon>
+                    </button>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+}
+<mat-paginator [length]="users().total" [pageIndex]="users().page - 1" [pageSize]="users().pageSize"
+    [pageSizeOptions]="[10, 20, 50]" (page)="onPage($event)" aria-label="Paginação de usuários"
+    showFirstLastButtons />

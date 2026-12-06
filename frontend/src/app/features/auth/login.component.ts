@@ -1,61 +1,60 @@
-import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MatCardModule } from '@angular/material/card';
-import { MatInputModule } from '@angular/material/input';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { RouterModule } from '@angular/router';
-import { Router } from '@angular/router';
-import { ApiService } from '../../core/services/api.service';
-import { AppState } from '../../state/app.state';
+import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { NavbarComponent } from '../../shared/components/ui/navbar/navbar.component';
+import { APP_DISPLAY_NAME } from '../../core/constants/app-branding.constants';
+import { apiErrorMessage } from '../../core/http/api-error-message';
+import { AuthService } from '../../core/services/auth.service';
 import { FooterComponent } from '../../shared/components/ui/footer/footer.component';
+import { NavbarComponent } from '../../shared/components/ui/navbar/navbar.component';
 
 @Component({
   selector: 'app-login',
-  standalone: true,
   imports: [
-    CommonModule, FormsModule, ReactiveFormsModule, RouterModule,
-    NavbarComponent, FooterComponent,
-    MatCardModule, MatInputModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule
+    ReactiveFormsModule,
+    RouterLink,
+    NavbarComponent,
+    FooterComponent,
+    MatCardModule,
+    MatInputModule,
+    MatButtonModule,
+    MatIconModule,
+    MatProgressSpinnerModule
   ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
 export class LoginComponent {
-  loginForm: FormGroup;
-  isLoading = false;
-  errorMessage = '';
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
 
-  private apiService = inject(ApiService);
-  private appState = inject(AppState);
-  private router = inject(Router);
+  readonly appTitle = APP_DISPLAY_NAME;
+  readonly form = inject(NonNullableFormBuilder).group({
+    email: ['', Validators.required],
+    password: ['', Validators.required]
+  });
+  readonly loading = signal(false);
+  readonly errorMessage = signal('');
 
-  constructor(private fb: FormBuilder) {
-    this.loginForm = this.fb.group({
-      email: ['', Validators.required],
-      password: ['', Validators.required]
-    });
-  }
-
-  onSubmit() {
-    if (this.loginForm.valid) {
-      this.isLoading = true;
-      this.errorMessage = '';
-
-      this.apiService.login(this.loginForm.value).subscribe({
-        next: (res) => {
-          this.isLoading = false;
-          this.appState.setLoginState(res.role || 'User', res.username || res.email || '');
-          this.router.navigate(['/dashboard']);
-        },
-        error: (_err) => {
-          this.isLoading = false;
-          this.errorMessage = 'Credenciais inválidas ou erro no servidor.';
-        }
-      });
+  submit(): void {
+    if (this.form.invalid) {
+      return;
     }
+
+    this.loading.set(true);
+    this.errorMessage.set('');
+
+    this.auth.login(this.form.getRawValue()).subscribe({
+      next: () => void this.router.navigate(['/dashboard']),
+      error: (error: HttpErrorResponse) => {
+        this.loading.set(false);
+        this.errorMessage.set(apiErrorMessage(error, 'Não foi possível entrar. Tente novamente.'));
+      }
+    });
   }
 }

@@ -1,0 +1,94 @@
+@let current = agreement();
+<mat-card class="section-card">
+    <header class="section-header">
+        <div>
+            <h2><mat-icon aria-hidden="true">task_alt</mat-icon> {{ title() }}</h2>
+            <p>
+                Contrato {{ current.contractNumber }} — {{ current.debtorName }} ({{ current.debtorDocument }}) —
+                formalizado em {{ current.createdAt | date:'dd/MM/yyyy HH:mm' }}
+                <span class="status-badge" [class]="'status-' + current.status.toLowerCase()">
+                    {{ statusLabels[current.status] }}
+                </span>
+            </p>
+        </div>
+        <button mat-icon-button type="button" (click)="closed.emit()" aria-label="Fechar acordo">
+            <mat-icon>close</mat-icon>
+        </button>
+    </header>
+    <mat-card-content>
+        <dl class="metric-grid">
+            <div class="metric">
+                <dt>Principal</dt>
+                <dd>{{ current.principalAmount | currency:'BRL' }}</dd>
+            </div>
+            <div class="metric">
+                <dt>Multa ({{ current.penaltyPercent | number:'1.0-2' }}%)</dt>
+                <dd>{{ current.penaltyAmount | currency:'BRL' }}</dd>
+            </div>
+            <div class="metric">
+                <dt>Juros ({{ current.monthlyInterestPercent | number:'1.0-2' }}% a.m.)</dt>
+                <dd>{{ current.interestAmount | currency:'BRL' }}</dd>
+            </div>
+            <div class="metric">
+                <dt>Desconto nos encargos ({{ current.chargesDiscountPercent | number:'1.0-2' }}%)</dt>
+                <dd>{{ current.discountAmount | currency:'BRL' }}</dd>
+            </div>
+            <div class="metric highlight">
+                <dt>Total do acordo</dt>
+                <dd>{{ current.totalAmount | currency:'BRL' }}</dd>
+            </div>
+        </dl>
+
+        <h3 class="section-sub-label">
+            Memória de cálculo — referência {{ current.referenceDate | date:'dd/MM/yyyy' }}, regras
+            {{ current.rulesVersion }}
+        </h3>
+        <app-calculation-memory [entries]="calculationEntries()" />
+
+        <h3 class="section-sub-label">Boletos</h3>
+        <div class="table-container">
+            <table class="data-table">
+                <caption>Boletos do acordo</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Parcela</th>
+                        <th scope="col">Vencimento</th>
+                        <th scope="col" class="numeric">Valor</th>
+                        <th scope="col">Linha digitável</th>
+                        <th scope="col">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (billet of current.billets; track billet.id) {
+                    <tr [class.selected-row]="billet.id === viewedBilletId()">
+                        <td>{{ billet.number }}/{{ current.billets.length }}</td>
+                        <td>{{ billet.dueDate | date:'dd/MM/yyyy' }}</td>
+                        <td class="numeric">{{ billet.amount | currency:'BRL' }}</td>
+                        <td class="mono">{{ billet.digitableLine }}</td>
+                        <td class="billet-actions">
+                            <button mat-icon-button type="button" (click)="copyDigitableLine(billet)"
+                                [attr.aria-label]="'Copiar linha digitável da parcela ' + billet.number">
+                                <mat-icon>{{ billet.id === copiedBilletId() ? 'check' : 'content_copy' }}</mat-icon>
+                            </button>
+                            <button mat-stroked-button type="button" (click)="toggleBillet(billet)"
+                                [attr.aria-expanded]="billet.id === viewedBilletId()">
+                                <mat-icon aria-hidden="true">receipt_long</mat-icon>
+                                {{ billet.id === viewedBilletId() ? 'Fechar boleto' : 'Ver boleto' }}
+                            </button>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p class="copy-status" role="status">
+            @if (copiedBilletId() !== null) {
+            Linha digitável copiada.
+            }
+        </p>
+
+        @if (viewedBilletId(); as billetId) {
+        <app-billet-viewer [billetId]="billetId" />
+        }
+    </mat-card-content>
+</mat-card>

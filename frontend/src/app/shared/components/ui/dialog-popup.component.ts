@@ -1,30 +1,22 @@
-import { Component, Inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
+import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 
 export interface DialogPopupData {
   title: string;
   message: string;
-  icon?: string;
-  confirmLabel?: string;
+  icon: string;
+  confirmLabel: string;
+  cancelLabel?: string;
 }
 
 @Component({
   selector: 'app-dialog-popup',
-  standalone: true,
-  imports: [CommonModule, MatDialogModule, MatButtonModule, MatIconModule],
+  imports: [MatDialogModule, MatButtonModule, MatIconModule],
   templateUrl: './dialog-popup.component.html',
   styleUrl: './dialog-popup.component.scss'
 })
 export class DialogPopupComponent {
-  constructor(
-    public dialogRef: MatDialogRef<DialogPopupComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: DialogPopupData
-  ) { }
-
-  close(): void {
-    this.dialogRef.close();
-  }
+  readonly data = inject<DialogPopupData>(MAT_DIALOG_DATA);
 }

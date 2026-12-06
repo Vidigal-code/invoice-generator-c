@@ -1,0 +1,67 @@
+<mat-card class="section-card">
+    <header class="section-header">
+        <div>
+            <h2><mat-icon aria-hidden="true">description</mat-icon> Contratos</h2>
+            <p>Escolha um contrato ativo para calcular a dívida atualizada e negociar.</p>
+        </div>
+        <button mat-icon-button type="button" (click)="refresh.emit()" aria-label="Atualizar contratos">
+            <mat-icon>refresh</mat-icon>
+        </button>
+    </header>
+    <mat-card-content>
+        @if (loading()) {
+        <div class="loading-state" role="status">
+            <mat-spinner diameter="32" />
+            <span>Carregando contratos...</span>
+        </div>
+        } @else if (contracts().items.length === 0) {
+        <div class="empty-state">
+            <mat-icon aria-hidden="true">inbox</mat-icon>
+            <p>Nenhum contrato encontrado.</p>
+        </div>
+        } @else {
+        <div class="table-container">
+            <table class="data-table">
+                <caption>Contratos da carteira</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Número</th>
+                        <th scope="col">Carteira</th>
+                        <th scope="col">Devedor</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (contract of contracts().items; track contract.id) {
+                    <tr [class.selected-row]="contract.id === selectedContractId()">
+                        <td class="mono">{{ contract.contractNumber }}</td>
+                        <td>{{ walletLabels[contract.portfolio] }}</td>
+                        <td>{{ contract.debtorName }}</td>
+                        <td>
+                            <span class="status-badge" [class]="'status-' + contract.status.toLowerCase()">
+                                {{ statusLabels[contract.status] }}
+                            </span>
+                        </td>
+                        <td>
+                            @if (contract.status === 'Active') {
+                            <button mat-flat-button color="primary" type="button" [disabled]="calculating()"
+                                (click)="calculate.emit(contract)">
+                                <mat-icon aria-hidden="true">calculate</mat-icon>
+                                Calcular dívida
+                            </button>
+                            } @else {
+                            <span aria-hidden="true">—</span>
+                            }
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+        <mat-paginator [length]="contracts().total" [pageIndex]="contracts().page - 1"
+            [pageSize]="contracts().pageSize" [pageSizeOptions]="[10, 20, 50]" (page)="pageChange.emit($event)"
+            aria-label="Paginação de contratos" showFirstLastButtons />
+    </mat-card-content>
+</mat-card>

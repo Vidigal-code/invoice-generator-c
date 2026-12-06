@@ -1,0 +1,35 @@
+<div class="admin">
+    <header class="admin-header">
+        <mat-icon class="admin-icon" aria-hidden="true">admin_panel_settings</mat-icon>
+        <div>
+            <h1 class="admin-title">Administração</h1>
+            <p class="admin-subtitle">Contratos, usuários e trilha de auditoria</p>
+        </div>
+    </header>
+
+    <mat-tab-group animationDuration="200ms" class="admin-tabs">
+        <mat-tab>
+            <ng-template mat-tab-label><mat-icon class="tab-icon" aria-hidden="true">description</mat-icon>
+                Contratos</ng-template>
+            <ng-template matTabContent>
+                <app-admin-contracts />
+            </ng-template>
+        </mat-tab>
+
+        <mat-tab>
+            <ng-template mat-tab-label><mat-icon class="tab-icon" aria-hidden="true">people</mat-icon>
+                Usuários</ng-template>
+            <ng-template matTabContent>
+                <app-admin-users />
+            </ng-template>
+        </mat-tab>
+
+        <mat-tab>
+            <ng-template mat-tab-label><mat-icon class="tab-icon" aria-hidden="true">policy</mat-icon>
+                Auditoria</ng-template>
+            <ng-template matTabContent>
+                <app-admin-audit-logs />
+            </ng-template>
+        </mat-tab>
+    </mat-tab-group>
+</div>

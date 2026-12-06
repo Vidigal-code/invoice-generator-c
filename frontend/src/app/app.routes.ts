@@ -1,20 +1,38 @@
 import { Routes } from '@angular/router';
-import { AuthGuard } from './core/guards/auth.guard';
-import { UnauthGuard } from './core/guards/unauth.guard';
-import { AdminGuard } from './core/guards/admin.guard';
+import { adminGuard, authGuard, guestGuard } from './core/guards/session.guards';
 
 export const routes: Routes = [
-    { path: '', loadComponent: () => import('./features/home/home.component').then(m => m.HomeComponent), canActivate: [UnauthGuard] },
-    { path: 'login', loadComponent: () => import('./features/auth/login.component').then(m => m.LoginComponent), canActivate: [UnauthGuard] },
-    { path: 'register', loadComponent: () => import('./features/auth/register.component').then(m => m.RegisterComponent), canActivate: [UnauthGuard] },
-    {
-        path: '',
-        loadComponent: () => import('./shared/components/layout/layout.component').then(m => m.LayoutComponent),
-        canActivate: [AuthGuard],
-        children: [
-            { path: 'dashboard', loadComponent: () => import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent) },
-            { path: 'admin', loadComponent: () => import('./features/admin/admin-logs.component').then(m => m.AdminLogsComponent), canActivate: [AdminGuard] }
-        ]
-    },
-    { path: '**', redirectTo: '/login' }
+  {
+    path: '',
+    pathMatch: 'full',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./features/home/home.component').then(m => m.HomeComponent)
+  },
+  {
+    path: 'login',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./features/auth/login.component').then(m => m.LoginComponent)
+  },
+  {
+    path: 'register',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./features/auth/register.component').then(m => m.RegisterComponent)
+  },
+  {
+    path: '',
+    canActivate: [authGuard],
+    loadComponent: () => import('./shared/components/layout/layout.component').then(m => m.LayoutComponent),
+    children: [
+      {
+        path: 'dashboard',
+        loadComponent: () => import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent)
+      },
+      {
+        path: 'admin',
+        canActivate: [adminGuard],
+        loadComponent: () => import('./features/admin/admin.component').then(m => m.AdminComponent)
+      }
+    ]
+  },
+  { path: '**', redirectTo: '/login' }
 ];

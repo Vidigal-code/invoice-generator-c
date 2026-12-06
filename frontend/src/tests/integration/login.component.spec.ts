@@ -1,84 +1,73 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
+import { SessionService } from '../../app/core/services/session.service';
 import { LoginComponent } from '../../app/features/auth/login.component';
-import { ReactiveFormsModule } from '@angular/forms';
-import { ApiService } from '../../app/core/services/api.service';
-import { AppState } from '../../app/state/app.state';
-import { Router } from '@angular/router';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { of, throwError } from 'rxjs';
-import { MatCardModule } from '@angular/material/card';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
 
-describe('LoginComponent (Integration)', () => {
-    let component: LoginComponent;
-    let fixture: ComponentFixture<LoginComponent>;
-    let mockApiService: jasmine.SpyObj<ApiService>;
-    let mockAppState: jasmine.SpyObj<AppState>;
-    let mockRouter: jasmine.SpyObj<Router>;
+describe('LoginComponent', () => {
+  let fixture: ComponentFixture<LoginComponent>;
+  let page: HTMLElement;
+  let backend: HttpTestingController;
+  let navigate: jasmine.Spy;
 
-    beforeEach(async () => {
-        mockApiService = jasmine.createSpyObj('ApiService', ['login']);
-        mockAppState = jasmine.createSpyObj('AppState', ['setLoginState']);
-        mockRouter = jasmine.createSpyObj('Router', ['navigate']);
+  beforeEach(async () => {
+    localStorage.clear();
+    await TestBed.configureTestingModule({
+      imports: [LoginComponent],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])]
+    }).compileComponents();
 
-        await TestBed.configureTestingModule({
-            imports: [
-                LoginComponent,
-                ReactiveFormsModule,
-                MatCardModule,
-                MatInputModule,
-                MatButtonModule,
-                BrowserAnimationsModule
-            ],
-            providers: [
-                { provide: ApiService, useValue: mockApiService },
-                { provide: AppState, useValue: mockAppState },
-                { provide: Router, useValue: mockRouter }
-            ]
-        }).compileComponents();
+    backend = TestBed.inject(HttpTestingController);
+    navigate = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+    fixture = TestBed.createComponent(LoginComponent);
+    page = fixture.nativeElement as HTMLElement;
+    fixture.detectChanges();
+  });
 
-        fixture = TestBed.createComponent(LoginComponent);
-        component = fixture.componentInstance;
-        fixture.detectChanges();
-    });
+  afterEach(() => {
+    backend.verify();
+    localStorage.clear();
+  });
 
-    it('should create the login component', () => {
-        expect(component).toBeTruthy();
-    });
+  function type(selector: string, value: string): void {
+    const input = page.querySelector<HTMLInputElement>(selector)!;
+    input.value = value;
+    input.dispatchEvent(new Event('input'));
+  }
 
-    it('should render login form with email and password fields', () => {
-        const compiled = fixture.nativeElement as HTMLElement;
-        expect(compiled.querySelector('input[formControlName="email"]')).toBeTruthy();
-        expect(compiled.querySelector('input[formControlName="password"]')).toBeTruthy();
-        expect(compiled.querySelector('button[type="submit"]')).toBeTruthy();
-    });
+  function submit(email: string, password: string): void {
+    type('input[formControlName="email"]', email);
+    type('input[formControlName="password"]', password);
+    fixture.detectChanges();
+    page.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
+    fixture.detectChanges();
+  }
 
-    it('should show error message on failed login', () => {
+  it('keeps the submit button disabled until both fields are filled', () => {
+    expect(page.querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled).toBeTrue();
+  });
 
-        component.loginForm.patchValue({ email: 'test@test.com', password: 'wrongpassword' });
+  it('opens the session and goes to the dashboard on success', () => {
+    submit('admin', 'Senha@123');
 
-        mockApiService.login.and.returnValue(throwError(() => new Error('Unauthorized')));
+    backend
+      .expectOne('/api/auth/login')
+      .flush({ id: 'u1', username: 'admin', email: 'admin@example.com', role: 'Admin' });
 
-        component.onSubmit();
-        fixture.detectChanges();
+    expect(TestBed.inject(SessionService).user()).toEqual({ username: 'admin', role: 'Admin' });
+    expect(navigate).toHaveBeenCalledOnceWith(['/dashboard']);
+  });
 
-        expect(mockApiService.login).toHaveBeenCalled();
-        expect(component.errorMessage).toBe('Credenciais inválidas ou erro no servidor.');
+  it('shows the message returned by the API when the credentials are rejected', () => {
+    submit('admin', 'errada');
 
-        const compiled = fixture.nativeElement as HTMLElement;
-        const errorMsgDiv = compiled.querySelector('.error-msg');
-        expect(errorMsgDiv?.textContent).toContain('Credenciais inválidas');
-    });
+    backend
+      .expectOne('/api/auth/login')
+      .flush({ title: 'Unauthorized', detail: 'Credenciais inválidas.' }, { status: 401, statusText: 'Unauthorized' });
+    fixture.detectChanges();
 
-    it('should navigate to dashboard and set app state on success login', () => {
-        component.loginForm.patchValue({ email: 'admin@test.com', password: 'password123' });
-        mockApiService.login.and.returnValue(of({ token: 'jwt123', role: 'Admin', email: 'admin@test.com' }));
-
-        component.onSubmit();
-
-        expect(mockApiService.login).toHaveBeenCalled();
-        expect(mockAppState.setLoginState).toHaveBeenCalledWith('Admin', 'admin@test.com');
-        expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard']);
-    });
+    expect(page.querySelector('[role="alert"]')?.textContent).toContain('Credenciais inválidas.');
+    expect(navigate).not.toHaveBeenCalled();
+  });
 });

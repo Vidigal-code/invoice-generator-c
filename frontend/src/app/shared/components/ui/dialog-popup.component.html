@@ -1,13 +1,14 @@
 <h2 mat-dialog-title class="dialog-title">
-    <span class="material-icons prompt-icon"
-        [ngClass]="{'error-icon': data.icon === 'error_outline', 'success-icon': data.icon === 'check_circle'}">
-        {{ data.icon || 'info' }}
-    </span>
+    <mat-icon class="prompt-icon" aria-hidden="true" [class.error-icon]="data.icon === 'error_outline'"
+        [class.success-icon]="data.icon === 'check_circle'">{{ data.icon }}</mat-icon>
     {{ data.title }}
 </h2>
 <mat-dialog-content class="dialog-content">
     <p>{{ data.message }}</p>
 </mat-dialog-content>
 <mat-dialog-actions align="end" class="dialog-actions">
-    <button mat-raised-button color="primary" (click)="close()">{{ data.confirmLabel || 'OK' }}</button>
+    @if (data.cancelLabel) {
+    <button mat-button [mat-dialog-close]="false">{{ data.cancelLabel }}</button>
+    }
+    <button mat-raised-button color="primary" [mat-dialog-close]="true">{{ data.confirmLabel }}</button>
 </mat-dialog-actions>

@@ -1,0 +1,20 @@
+<h2 mat-dialog-title>Histórico do contrato {{ contract.contractNumber }}</h2>
+<mat-dialog-content>
+    @if (loading()) {
+    <div class="loading-state" role="status">
+        <mat-spinner diameter="28" />
+        <span>Carregando histórico...</span>
+    </div>
+    } @else if (errorMessage()) {
+    <p class="form-error" role="alert">{{ errorMessage() }}</p>
+    } @else if (history().items.length === 0) {
+    <p>Nenhuma alteração registrada.</p>
+    } @else {
+    <app-audit-log-table [logs]="history().items" />
+    }
+    <mat-paginator [length]="history().total" [pageIndex]="history().page - 1" [pageSize]="history().pageSize"
+        [pageSizeOptions]="[10, 25, 50]" (page)="onPage($event)" aria-label="Paginação do histórico" />
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Fechar</button>
+</mat-dialog-actions>

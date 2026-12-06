@@ -1,46 +1,52 @@
 <div class="landing-page">
-    <app-navbar></app-navbar>
+    <app-navbar />
 
     <header class="hero-section">
         <div class="hero-content">
-            <h1>Revolucione a Gestão dos seus Acordos</h1>
-            <p>Plataforma Enterprise nativa em Nuvem. Simule dívidas de forma imediata, gere boletos instantaneamente
-                através do nosso motor seguro integrado com a AWS e assuma o controle do seu fluxo de caixa corporativo.
-            </p>
+            <h1>Negociação de dívidas da carteira de cobrança</h1>
+            <p>Consulte os contratos, calcule a dívida atualizada com multa e juros, simule e formalize acordos e
+                emita os boletos de cada parcela em PDF.</p>
             <div class="hero-actions">
-                <a mat-raised-button color="primary" class="cta-button" routerLink="/login">Acessar Painel</a>
-                <a mat-stroked-button class="cta-button secondary" href="#features">Descobrir Mais</a>
+                <a mat-raised-button color="primary" class="cta-button" routerLink="/login">Acessar o painel</a>
+                <a mat-stroked-button class="cta-button secondary" href="#features">Como funciona</a>
             </div>
         </div>
     </header>
 
     <section id="features" class="features-section">
-        <h2>Poder Corporativo, Design Moderno</h2>
+        <h2>O que o portal faz</h2>
         <div class="features-grid">
 
             <div class="feature-card">
-                <mat-icon class="feature-icon">calculate</mat-icon>
-                <h3>Simulações Nativas</h3>
-                <p>Seus contratos listados perfeitamente num painel e simulados contra potentes algoritmos em
-                    Background, garantindo agilidade sem falsos bloqueios.</p>
+                <mat-icon class="feature-icon" aria-hidden="true">calculate</mat-icon>
+                <h3>Cálculo de dívida</h3>
+                <p>Atualiza as parcelas em aberto com multa e juros da carteira e mostra a memória de cálculo,
+                    parcela a parcela.</p>
             </div>
 
             <div class="feature-card">
-                <mat-icon class="feature-icon">lock</mat-icon>
-                <h3>100% Blindado</h3>
-                <p>Autenticação JWT rigorosa, Roles de Acesso (RBAC) isolados e comunicação fluída sem vazamento de
-                    dados inter-tenant no Frontend.</p>
+                <mat-icon class="feature-icon" aria-hidden="true">handshake</mat-icon>
+                <h3>Acordos</h3>
+                <p>Simula o parcelamento, com desconto sobre os encargos conforme o número de parcelas, e formaliza
+                    o acordo com os valores apurados pelo servidor.</p>
             </div>
 
             <div class="feature-card">
-                <mat-icon class="feature-icon">cloud_done</mat-icon>
-                <h3>Arquitetura Cloud-First</h3>
-                <p>Infraestrutura em Containers Orquestrados contendo instâncias AWS S3 para documentações, SQL Server
-                    blindado e processamento com Redis.</p>
+                <mat-icon class="feature-icon" aria-hidden="true">receipt_long</mat-icon>
+                <h3>Boletos em PDF</h3>
+                <p>Gera um boleto por parcela do acordo, com linha digitável, para visualizar, baixar ou imprimir.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <mat-icon class="feature-icon" aria-hidden="true">lock</mat-icon>
+                <h3>Acesso por perfil</h3>
+                <p>Usuários veem apenas os contratos sob sua responsabilidade; administradores gerenciam contratos,
+                    usuários e a trilha de auditoria.</p>
             </div>
 
         </div>
     </section>
 
-    <app-footer></app-footer>
+    <app-footer />
 </div>

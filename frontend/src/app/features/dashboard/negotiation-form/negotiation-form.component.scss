@@ -1,0 +1,15 @@
+.negotiation-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    align-items: start;
+    margin-top: 16px;
+}
+
+.form-action {
+    height: 56px;
+}
+
+.schedule {
+    margin: 16px 0;
+}

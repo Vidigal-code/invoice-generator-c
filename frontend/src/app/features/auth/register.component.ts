@@ -1,54 +1,46 @@
-import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router, RouterModule } from '@angular/router';
-import { ApiService } from '../../core/services/api.service';
-import { NavbarComponent } from '../../shared/components/ui/navbar/navbar.component';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { apiErrorMessage } from '../../core/http/api-error-message';
+import { AuthService } from '../../core/services/auth.service';
+import { STRONG_PASSWORD_HINT, strongPasswordValidator } from '../../core/validation/password-strength.validator';
 import { FooterComponent } from '../../shared/components/ui/footer/footer.component';
-import { strongPasswordValidator } from '../../core/validation/password-strength.validator';
+import { NavbarComponent } from '../../shared/components/ui/navbar/navbar.component';
 
 @Component({
   selector: 'app-register',
-  standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterModule, NavbarComponent, FooterComponent],
+  imports: [ReactiveFormsModule, RouterLink, NavbarComponent, FooterComponent],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss'
 })
 export class RegisterComponent {
-  private fb = inject(FormBuilder);
-  private apiService = inject(ApiService);
-  private router = inject(Router);
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
 
-  registerForm: FormGroup = this.fb.group({
-    username: ['', [Validators.required, Validators.minLength(3)]],
+  readonly passwordHint = STRONG_PASSWORD_HINT;
+  readonly form = inject(NonNullableFormBuilder).group({
+    username: ['', [Validators.required, Validators.minLength(3), Validators.pattern(/^[a-zA-Z0-9._-]+$/)]],
     email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required, strongPasswordValidator()]]
+    password: ['', [Validators.required, strongPasswordValidator]]
   });
+  readonly loading = signal(false);
+  readonly errorMessage = signal('');
 
-  isLoading = false;
-  errorMsg = '';
-
-  onSubmit(): void {
-    if (this.registerForm.valid) {
-      this.isLoading = true;
-      this.errorMsg = '';
-
-      this.apiService.register(this.registerForm.value).subscribe({
-        next: () => {
-          this.isLoading = false;
-          this.router.navigate(['/login']);
-        },
-        error: (err) => {
-          this.isLoading = false;
-          const body = err.error;
-          if (body?.errors && typeof body.errors === 'object') {
-            const msgs = Object.values(body.errors).flat() as string[];
-            this.errorMsg = msgs[0] || body.message || 'Dados inválidos.';
-          } else {
-            this.errorMsg = body?.message || 'Falha ao registrar usuário na rede de Segurança.';
-          }
-        }
-      });
+  submit(): void {
+    if (this.form.invalid) {
+      return;
     }
+
+    this.loading.set(true);
+    this.errorMessage.set('');
+
+    this.auth.register(this.form.getRawValue()).subscribe({
+      next: () => void this.router.navigate(['/login']),
+      error: (error: HttpErrorResponse) => {
+        this.loading.set(false);
+        this.errorMessage.set(apiErrorMessage(error, 'Não foi possível concluir o cadastro.'));
+      }
+    });
   }
 }

@@ -1,165 +1,152 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { MatCardModule } from '@angular/material/card';
-import { MatTableModule } from '@angular/material/table';
-import { MatButtonModule } from '@angular/material/button';
-import { MatDialogModule, MatDialog } from '@angular/material/dialog';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { MatChipsModule } from '@angular/material/chips';
-import { MatTooltipModule } from '@angular/material/tooltip';
-import { MatSelectModule } from '@angular/material/select';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatDividerModule } from '@angular/material/divider';
-import { ApiService } from '../../core/services/api.service';
+import { PageEvent } from '@angular/material/paginator';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { apiErrorMessage } from '../../core/http/api-error-message';
+import { Agreement, AgreementSummary } from '../../core/models/agreement.model';
+import { Contract } from '../../core/models/contract.model';
+import { Debt } from '../../core/models/debt.model';
+import { PageRequest, emptyPage } from '../../core/models/paging.model';
+import { AgreementsService } from '../../core/services/agreements.service';
+import { ContractsService } from '../../core/services/contracts.service';
 import { NotificationDialogService } from '../../core/services/notification-dialog.service';
-import { contractStatusLabel, agreementHistoryDisplayLabel } from '../../core/constants/contract-status.constants';
-import { AppState } from '../../state/app.state';
-import { DialogPopupComponent } from '../../shared/components/ui/dialog-popup.component';
-import { PortfolioLabelPipe } from '../../shared/pipes/portfolio-label.pipe';
-import { BilletViewerComponent } from './billet-viewer/billet-viewer.component';
+import { AgreementDetailComponent } from './agreement-detail/agreement-detail.component';
+import { AgreementHistoryComponent } from './agreement-history/agreement-history.component';
+import { ContractListComponent } from './contract-list/contract-list.component';
+import { DebtPanelComponent } from './debt-panel/debt-panel.component';
+import { NegotiationFormComponent } from './negotiation-form/negotiation-form.component';
 
+const PAGE_SIZE = 10;
+const FIRST_PAGE: PageRequest = { page: 1, pageSize: PAGE_SIZE };
+
+function toPageRequest(event: PageEvent): PageRequest {
+  return { page: event.pageIndex + 1, pageSize: event.pageSize };
+}
+
+/** Fluxo de cobrança: contrato → dívida atualizada → simulação → acordo → boletos. */
 @Component({
   selector: 'app-dashboard',
-  standalone: true,
   imports: [
-    CommonModule, FormsModule,
-    MatCardModule, MatTableModule, MatButtonModule, MatDialogModule,
-    MatProgressSpinnerModule, MatIconModule, MatChipsModule,
-    MatTooltipModule, MatSelectModule, MatFormFieldModule, MatDividerModule,
-    BilletViewerComponent,
-    PortfolioLabelPipe
+    MatIconModule,
+    MatProgressSpinnerModule,
+    ContractListComponent,
+    DebtPanelComponent,
+    NegotiationFormComponent,
+    AgreementDetailComponent,
+    AgreementHistoryComponent
   ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })
-export class DashboardComponent implements OnInit {
-  private readonly apiService = inject(ApiService);
-  private readonly dialog = inject(MatDialog);
+export class DashboardComponent {
+  private readonly contractsApi = inject(ContractsService);
+  private readonly agreementsApi = inject(AgreementsService);
   private readonly notify = inject(NotificationDialogService);
-  public readonly appState = inject(AppState);
 
-  readonly contractStatusLabel = contractStatusLabel;
-  readonly agreementHistoryLabel = agreementHistoryDisplayLabel;
+  readonly contracts = signal(emptyPage<Contract>(PAGE_SIZE));
+  readonly loadingContracts = signal(false);
+  readonly agreements = signal(emptyPage<AgreementSummary>(PAGE_SIZE));
+  readonly loadingAgreements = signal(false);
 
-  contractColumns: string[] = ['contractNumber', 'portfolio', 'debtorName', 'status', 'action'];
-  historyColumns: string[] = ['contract', 'contractStatus', 'value', 'installments', 'date', 'status', 'action'];
-  installmentColumns: string[] = ['number', 'due', 'original', 'current', 'overdue'];
+  readonly debt = signal<Debt | null>(null);
+  readonly loadingDebt = signal(false);
+  readonly agreement = signal<Agreement | null>(null);
+  readonly agreementTitle = signal('');
 
-  contractsList: any[] = [];
-  historyList: any[] = [];
-  selectedBilletId: string | null = null;
-
-  loadingContracts = false;
-  loadingHistory = false;
-  loadingCalc = false;
-  loadingFormalize = false;
-
-  selectedInstallments = 3;
-  installmentOptions = [1, 2, 3, 6, 9, 12, 18, 24];
-
-  ngOnInit() {
-    this.loadData();
+  constructor() {
+    this.loadContracts(FIRST_PAGE);
+    this.loadAgreements(FIRST_PAGE);
   }
 
-  loadData() {
-    this.loadContracts();
-    this.loadHistory();
-  }
-
-  loadContracts() {
-    this.loadingContracts = true;
-    this.apiService.getContracts().subscribe({
-      next: (data) => { this.contractsList = data; this.loadingContracts = false; },
-      error: () => {
-        this.loadingContracts = false;
-        this.notify.showError(
-          'Erro ao Carregar Contratos',
-          'Não foi possível buscar os contratos do servidor. Verifique a conexão com o backend.'
-        );
-      }
-    });
-  }
-
-  loadHistory() {
-    this.loadingHistory = true;
-    this.apiService.getAgreementHistory().subscribe({
-      next: (data) => { this.historyList = data; this.loadingHistory = false; },
-      error: () => { this.loadingHistory = false; }
-    });
-  }
-
-  simulate(contractId: string) {
-    this.loadingCalc = true;
-    this.apiService.calculateDebt(contractId).subscribe({
-      next: (res) => { this.appState.debtCalculationResult.set(res); this.loadingCalc = false; },
-      error: (err) => {
-        this.loadingCalc = false;
-        this.notify.showError(
-          'Erro no Cálculo',
-          err.error?.errors?.message || 'Não foi possível calcular a dívida para este contrato.'
-        );
-      }
-    });
-  }
-
-  formalizeAgreement(contractId: string | undefined) {
-    if (!contractId) return;
-    this.loadingFormalize = true;
-
-    const payload = {
-      contractId,
-      negotiatedValue: this.appState.debtCalculationResult()?.currentTotalDebt,
-      installmentsCount: this.selectedInstallments
-    };
-
-    this.apiService.createAgreement(payload).subscribe({
-      next: (res) => {
-        this.loadingFormalize = false;
-        this.appState.debtCalculationResult.set(null);
-        this.dialog.open(DialogPopupComponent, {
-          width: '420px', maxWidth: '92vw',
-          data: {
-            title: 'Acordo Formalizado!',
-            message: `Acordo criado com sucesso em ${this.selectedInstallments} parcela(s). Os boletos estão disponíveis no histórico.`,
-            icon: 'check_circle',
-            confirmLabel: 'Fechar'
-          }
-        });
-        this.loadHistory();
-        this.loadContracts();
+  loadContracts(page: PageRequest): void {
+    this.loadingContracts.set(true);
+    this.contractsApi.list({}, page).subscribe({
+      next: contracts => {
+        this.contracts.set(contracts);
+        this.loadingContracts.set(false);
       },
-      error: (err) => {
-        this.loadingFormalize = false;
-
-        const apiMsg: string | undefined = err?.error?.errors?.message || err?.error?.message;
-        const status = err?.status;
-
-        let msg: string;
-
-        if (apiMsg) {
-          msg = apiMsg;
-        } else if (status === 409) {
-          msg = 'Este contrato já possui um acordo ativo. Acesse o histórico para mais detalhes.';
-        } else if (status === 401 || status === 403) {
-          msg = 'Sessão expirada. Por favor, faça login novamente.';
-        } else {
-          msg = 'Não foi possível formalizar o acordo. Tente novamente em instantes.';
-        }
-
-        this.notify.showError('Atenção', msg);
+      error: (error: HttpErrorResponse) => {
+        this.loadingContracts.set(false);
+        this.notify.showError('Contratos', apiErrorMessage(error));
       }
     });
   }
 
-
-  downloadPdf(billetId: string) {
-    this.apiService.downloadBilletPdf(billetId);
+  loadAgreements(page: PageRequest): void {
+    this.loadingAgreements.set(true);
+    this.agreementsApi.list(page).subscribe({
+      next: agreements => {
+        this.agreements.set(agreements);
+        this.loadingAgreements.set(false);
+      },
+      error: (error: HttpErrorResponse) => {
+        this.loadingAgreements.set(false);
+        this.notify.showError('Histórico de acordos', apiErrorMessage(error));
+      }
+    });
   }
 
-  toggleBilletViewer(billetId: string): void {
-    this.selectedBilletId = this.selectedBilletId === billetId ? null : billetId;
+  onContractsPage(event: PageEvent): void {
+    this.loadContracts(toPageRequest(event));
   }
 
+  onAgreementsPage(event: PageEvent): void {
+    this.loadAgreements(toPageRequest(event));
+  }
+
+  refreshContracts(): void {
+    this.loadContracts(this.currentPage(this.contracts()));
+  }
+
+  refreshAgreements(): void {
+    this.loadAgreements(this.currentPage(this.agreements()));
+  }
+
+  calculateDebt(contract: Contract): void {
+    this.debt.set(null);
+    this.agreement.set(null);
+    this.loadingDebt.set(true);
+
+    this.contractsApi.getDebt(contract.id).subscribe({
+      next: debt => {
+        this.debt.set(debt);
+        this.loadingDebt.set(false);
+      },
+      error: (error: HttpErrorResponse) => {
+        this.loadingDebt.set(false);
+        this.notify.showError('Cálculo da dívida', apiErrorMessage(error));
+      }
+    });
+  }
+
+  onFormalized(agreement: Agreement): void {
+    this.debt.set(null);
+    this.showAgreement(agreement, 'Acordo formalizado');
+    this.refreshContracts();
+    this.loadAgreements(FIRST_PAGE);
+  }
+
+  openAgreement(summary: AgreementSummary): void {
+    this.agreementsApi.get(summary.id).subscribe({
+      next: agreement => {
+        this.debt.set(null);
+        this.showAgreement(agreement, 'Detalhe do acordo');
+      },
+      error: (error: HttpErrorResponse) => this.notify.showError('Acordo', apiErrorMessage(error))
+    });
+  }
+
+  closeAgreement(): void {
+    this.agreement.set(null);
+  }
+
+  private showAgreement(agreement: Agreement, title: string): void {
+    this.agreementTitle.set(title);
+    this.agreement.set(agreement);
+  }
+
+  private currentPage({ page, pageSize }: PageRequest): PageRequest {
+    return { page, pageSize };
+  }
 }

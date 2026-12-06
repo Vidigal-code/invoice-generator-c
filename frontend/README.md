@@ -1,68 +1,35 @@
-# Frontend UI - invoice-generator-c
+# Frontend
 
-## 🇺🇸 English Description
-<details>
-<summary><strong>View Details</strong></summary>
+Portal Angular 21 da carteira de cobrança. · *Angular 21 portal for the collection wallet.*
 
-The **Angular 19** SPA for **invoice-generator-c**. The app uses **standalone components**, **lazy-loaded routes**, and **Angular Material** for UI primitives.
-
-### Project layout
-
-| Area | Contents |
-|------|-----------|
-| **`src/app/core/`** | Route **guards** (`auth`, `admin`, `unauth`), **HTTP interceptors** (JWT bearer from API behavior + **`credentialsInterceptor`** with **`withCredentials: true`** and per-request **`X-Correlation-ID`**), **`ApiService`** and feature **API** wrappers, mappers, **Brazil-native** `DateAdapter`, password validator, shared constants |
-| **`src/app/features/`** | **`home`**, **`auth`** (login / register), **`dashboard`** (debt flow + **billet viewer**), **`admin`** (operational logs, dialogs for contracts/users) |
-| **`src/app/shared/`** | **Layout** shell, **navbar**, **footer**, reusable **dialog** components, **`portfolio-label`** pipe |
-| **`src/app/state/`** | Lightweight shared **signals**-oriented app state |
-
-### Tooling & config
-
-- **CLI / framework:** `@angular/core` **19.2.x** (see `package.json`).  
-- **Environments:** `src/environments/`; **`npm run sync-env`** (via `scripts/sync-env-from-root.mjs`) copies variables from the **monorepo root** `.env` before **`ng serve`** / **`ng build`**.  
-- **Tests:** **Karma** + **Jasmine** (`npm run test`); specs under `src/tests/` (unit + integration-style component tests).  
-- **Container:** production image builds the app and serves static files with **nginx** (see `Dockerfile` and `nginx-frontend.conf`); Compose passes build args such as API base URL.
-- **API reference (Swagger / ReDoc):** served by the backend on the **api** container host and port (not the Angular dev server), e.g. **`http://localhost:5283/docs`** with English and pt-BR UIs under `/docs/en/*` and `/docs/br/*`.
-
-### How to run
-
-From **`frontend/`**:
+## Português
 
 ```bash
-npm install
-npm start
+npm ci
+npm start      # http://localhost:4200, com /api encaminhado para http://localhost:5283
+npm test -- --watch=false --browsers=ChromeHeadless
+npm run build
 ```
 
-Ensure the API CORS settings allow your dev origin (e.g. `http://localhost:4200`) and that the root **`.env`** exists if you rely on **`sync-env`**.
+- `src/app/core`: modelos, serviços, guardas e interceptador.
+- `src/app/features`: `home`, `auth`, `dashboard` (fluxo da carteira) e `admin`.
+- `src/app/shared`: layout e componentes comuns.
+- `src/tests`: testes de unidade e de integração.
 
-</details>
+Requer Node.js 22. Detalhes em [Frontend](../gitpagedocs/docs/versions/1.0.0/pt/frontend.md).
 
-## 🇧🇷 Descrição em Português
-<details>
-<summary><strong>Ver Detalhes</strong></summary>
-
-SPA **Angular 19** do **invoice-generator-c**, com **componentes standalone**, **rotas lazy-loaded** e **Angular Material**.
-
-### Estrutura
-
-- **`core/`** — **guards**, **interceptors** (JWT + credenciais e cabeçalho **`X-Correlation-ID`** com `crypto.randomUUID()`), serviços HTTP, validações, constantes.  
-- **`features/`** — **`home`**, **`auth`**, **`dashboard`** (visualização de boletos), **`admin`**.  
-- **`shared/`** — **layout**, **navbar**, **footer**, diálogos reutilizáveis.  
-- **`state/`** — estado partilhado baseado em **signals**.
-
-### Ferramentas
-
-Versões em **`package.json`** (Angular **19.2**). Script **`sync-env`** sincroniza o **`.env`** da **raiz do monorepo** antes de **`ng serve`** / **`ng build`**. Testes com **Karma/Jasmine**; imagem **Docker** com **nginx** em produção.
-
-**Documentação OpenAPI (Swagger / ReDoc)** fica no serviço **api** do Compose (porta publicada, ex. **`http://localhost:5283/docs`**) — inglês e pt-BR em `/docs/en/*` e `/docs/br/*`.
-
-### Execução
+## English
 
 ```bash
-cd frontend
-npm install
-npm start
+npm ci
+npm start      # http://localhost:4200, with /api forwarded to http://localhost:5283
+npm test -- --watch=false --browsers=ChromeHeadless
+npm run build
 ```
 
-Configurar CORS na API para o origin de desenvolvimento (ex.: `http://localhost:4200`).
+- `src/app/core`: models, services, guards and interceptor.
+- `src/app/features`: `home`, `auth`, `dashboard` (wallet flow) and `admin`.
+- `src/app/shared`: layout and common components.
+- `src/tests`: unit and integration tests.
 
-</details>
+Requires Node.js 22. Details in [Frontend](../gitpagedocs/docs/versions/1.0.0/en/frontend.md).

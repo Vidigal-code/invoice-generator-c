@@ -1,0 +1,40 @@
+<form class="filter-bar" [formGroup]="filters">
+    <mat-form-field appearance="outline" class="filter-field" subscriptSizing="dynamic">
+        <mat-label>Ação</mat-label>
+        <mat-select formControlName="action" (selectionChange)="search()">
+            <mat-option value="">Todas</mat-option>
+            @for (option of actionOptions; track option[0]) {
+            <mat-option [value]="option[0]">{{ option[1] }}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="filter-field" subscriptSizing="dynamic">
+        <mat-label>Entidade</mat-label>
+        <mat-select formControlName="entityName" (selectionChange)="search()">
+            <mat-option value="">Todas</mat-option>
+            @for (option of entityOptions; track option[0]) {
+            <mat-option [value]="option[0]">{{ option[1] }}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+    <button mat-icon-button type="button" (click)="search()" aria-label="Atualizar auditoria">
+        <mat-icon>refresh</mat-icon>
+    </button>
+</form>
+
+@if (loading()) {
+<div class="loading-state" role="status">
+    <mat-spinner diameter="28" />
+    <span>Carregando registros...</span>
+</div>
+} @else if (logs().items.length === 0) {
+<div class="empty-state">
+    <mat-icon aria-hidden="true">policy</mat-icon>
+    <p>Nenhum registro encontrado.</p>
+</div>
+} @else {
+<app-audit-log-table [logs]="logs().items" />
+}
+<mat-paginator [length]="logs().total" [pageIndex]="logs().page - 1" [pageSize]="logs().pageSize"
+    [pageSizeOptions]="[25, 50, 100]" (page)="onPage($event)" aria-label="Paginação da auditoria"
+    showFirstLastButtons />

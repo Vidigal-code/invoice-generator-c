@@ -1,0 +1,66 @@
+<mat-card class="section-card">
+    <header class="section-header">
+        <div>
+            <h2><mat-icon aria-hidden="true">history</mat-icon> Histórico de acordos</h2>
+            <p>Abra um acordo para ver a memória de cálculo e os boletos.</p>
+        </div>
+        <button mat-icon-button type="button" (click)="refresh.emit()" aria-label="Atualizar histórico de acordos">
+            <mat-icon>refresh</mat-icon>
+        </button>
+    </header>
+    <mat-card-content>
+        @if (loading()) {
+        <div class="loading-state" role="status">
+            <mat-spinner diameter="32" />
+            <span>Carregando acordos...</span>
+        </div>
+        } @else if (agreements().items.length === 0) {
+        <div class="empty-state">
+            <mat-icon aria-hidden="true">history_toggle_off</mat-icon>
+            <p>Nenhum acordo formalizado ainda.</p>
+        </div>
+        } @else {
+        <div class="table-container">
+            <table class="data-table">
+                <caption>Acordos formalizados</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Contrato</th>
+                        <th scope="col">Devedor</th>
+                        <th scope="col" class="numeric">Total</th>
+                        <th scope="col" class="numeric">Parcelas</th>
+                        <th scope="col">Data</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (agreement of agreements().items; track agreement.id) {
+                    <tr [class.selected-row]="agreement.id === selectedAgreementId()">
+                        <td class="mono">{{ agreement.contractNumber }}</td>
+                        <td>{{ agreement.debtorName }}</td>
+                        <td class="numeric">{{ agreement.totalAmount | currency:'BRL' }}</td>
+                        <td class="numeric">{{ agreement.installmentsCount }}x</td>
+                        <td>{{ agreement.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+                        <td>
+                            <span class="status-badge" [class]="'status-' + agreement.status.toLowerCase()">
+                                {{ statusLabels[agreement.status] }}
+                            </span>
+                        </td>
+                        <td>
+                            <button mat-stroked-button type="button" (click)="open.emit(agreement)">
+                                <mat-icon aria-hidden="true">visibility</mat-icon>
+                                Ver acordo
+                            </button>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+        <mat-paginator [length]="agreements().total" [pageIndex]="agreements().page - 1"
+            [pageSize]="agreements().pageSize" [pageSizeOptions]="[10, 20, 50]" (page)="pageChange.emit($event)"
+            aria-label="Paginação de acordos" showFirstLastButtons />
+    </mat-card-content>
+</mat-card>

@@ -1,0 +1,59 @@
+@let current = debt();
+<mat-card class="section-card">
+    <header class="section-header">
+        <div>
+            <h2><mat-icon aria-hidden="true">receipt_long</mat-icon> Dívida atualizada</h2>
+            <p>
+                Contrato {{ current.contractNumber }} — {{ current.debtorName }} —
+                {{ walletLabels[current.portfolio] }}
+            </p>
+        </div>
+    </header>
+    <mat-card-content>
+        <dl class="metric-grid">
+            <div class="metric">
+                <dt>Principal</dt>
+                <dd>{{ current.principalAmount | currency:'BRL' }}</dd>
+            </div>
+            <div class="metric">
+                <dt>Multa</dt>
+                <dd>{{ current.penaltyAmount | currency:'BRL' }}</dd>
+            </div>
+            <div class="metric">
+                <dt>Juros</dt>
+                <dd>{{ current.interestAmount | currency:'BRL' }}</dd>
+            </div>
+            <div class="metric highlight">
+                <dt>Total atualizado</dt>
+                <dd>{{ current.totalAmount | currency:'BRL' }}</dd>
+            </div>
+        </dl>
+
+        <h3 class="section-sub-label">Regras aplicadas</h3>
+        <dl class="metric-grid">
+            <div class="metric">
+                <dt>Data de referência</dt>
+                <dd>{{ current.referenceDate | date:'dd/MM/yyyy' }}</dd>
+            </div>
+            <div class="metric">
+                <dt>Multa</dt>
+                <dd>{{ current.penaltyPercent | number:'1.0-2' }}%</dd>
+            </div>
+            <div class="metric">
+                <dt>Juros de mora</dt>
+                <dd>{{ current.monthlyInterestPercent | number:'1.0-2' }}% a.m.</dd>
+            </div>
+            <div class="metric">
+                <dt>Versão das regras</dt>
+                <dd>{{ current.rulesVersion }}</dd>
+            </div>
+        </dl>
+
+        <h3 class="section-sub-label">Memória de cálculo</h3>
+        @if (current.installments.length > 0) {
+        <app-calculation-memory [entries]="current.installments" />
+        } @else {
+        <p>O contrato não possui parcelas em aberto.</p>
+        }
+    </mat-card-content>
+</mat-card>

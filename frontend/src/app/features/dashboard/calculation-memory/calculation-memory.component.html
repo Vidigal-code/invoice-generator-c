@@ -1,0 +1,29 @@
+<div class="table-container">
+    <table class="data-table">
+        <caption>Memória de cálculo por parcela</caption>
+        <thead>
+            <tr>
+                <th scope="col">Nº</th>
+                <th scope="col">Vencimento</th>
+                <th scope="col" class="numeric">Principal</th>
+                <th scope="col" class="numeric">Dias em atraso</th>
+                <th scope="col" class="numeric">Multa</th>
+                <th scope="col" class="numeric">Juros</th>
+                <th scope="col" class="numeric">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (entry of entries(); track entry.number) {
+            <tr>
+                <td>{{ entry.number }}</td>
+                <td>{{ entry.dueDate | date:'dd/MM/yyyy' }}</td>
+                <td class="numeric">{{ entry.principal | currency:'BRL' }}</td>
+                <td class="numeric">{{ entry.daysOverdue }}</td>
+                <td class="numeric">{{ entry.penalty | currency:'BRL' }}</td>
+                <td class="numeric">{{ entry.interest | currency:'BRL' }}</td>
+                <td class="numeric"><strong>{{ entry.total | currency:'BRL' }}</strong></td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

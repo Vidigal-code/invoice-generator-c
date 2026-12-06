@@ -1,0 +1,12 @@
+.billet-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.copy-status {
+    min-height: 1.4em;
+    margin: 8px 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}

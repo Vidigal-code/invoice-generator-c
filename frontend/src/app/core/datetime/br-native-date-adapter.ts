@@ -15,7 +15,7 @@ export class BrNativeDateAdapter extends NativeDateAdapter {
       return new Date(value);
     }
     if (value instanceof Date) {
-      return isNaN(value.getTime()) ? null : value;
+      return Number.isNaN(value.getTime()) ? null : value;
     }
     if (typeof value === 'string') {
       const trimmed = value.trim();

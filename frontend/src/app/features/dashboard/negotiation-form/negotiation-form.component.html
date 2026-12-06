@@ -1,0 +1,97 @@
+<mat-card class="section-card">
+    <header class="section-header">
+        <div>
+            <h2><mat-icon aria-hidden="true">handshake</mat-icon> Negociação</h2>
+            <p>
+                Até {{ terms().maxInstallments }} parcelas de no mínimo
+                {{ terms().minInstallmentAmount | currency:'BRL' }}. O desconto incide sobre multa e juros.
+            </p>
+        </div>
+    </header>
+    <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="simulate()" class="negotiation-form">
+            <mat-form-field appearance="outline">
+                <mat-label>Número de parcelas</mat-label>
+                <mat-select formControlName="installmentsCount">
+                    @for (option of installmentOptions(); track option.count) {
+                    <mat-option [value]="option.count">
+                        {{ option.count }}x — {{ option.discountPercent | number:'1.0-2' }}% de desconto nos encargos
+                    </mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Vencimento da 1ª parcela</mat-label>
+                <input matInput formControlName="firstDueDate" [matDatepicker]="firstDueDatePicker"
+                    [min]="minFirstDueDate()" [max]="maxFirstDueDate()" placeholder="dd/mm/aaaa" autocomplete="off" />
+                <mat-datepicker-toggle matIconSuffix [for]="firstDueDatePicker" />
+                <mat-datepicker #firstDueDatePicker />
+                <mat-hint>
+                    Entre {{ minFirstDueDate() | date:'dd/MM/yyyy' }} e {{ maxFirstDueDate() | date:'dd/MM/yyyy' }}
+                </mat-hint>
+            </mat-form-field>
+
+            <button mat-flat-button color="primary" type="submit" class="form-action"
+                [disabled]="form.invalid || busy()">
+                <mat-icon aria-hidden="true">calculate</mat-icon>
+                Simular
+            </button>
+        </form>
+
+        @if (errorMessage()) {
+        <p class="form-error" role="alert">
+            <mat-icon aria-hidden="true">error_outline</mat-icon>
+            {{ errorMessage() }}
+        </p>
+        }
+
+        @if (simulation(); as simulated) {
+        <section aria-labelledby="simulation-title">
+            <h3 id="simulation-title" class="section-sub-label">Simulação</h3>
+            <dl class="metric-grid">
+                <div class="metric">
+                    <dt>Desconto nos encargos</dt>
+                    <dd>{{ simulated.chargesDiscountPercent | number:'1.0-2' }}%</dd>
+                </div>
+                <div class="metric">
+                    <dt>Valor do desconto</dt>
+                    <dd>{{ simulated.discountAmount | currency:'BRL' }}</dd>
+                </div>
+                <div class="metric highlight">
+                    <dt>Total do acordo</dt>
+                    <dd>{{ simulated.totalAmount | currency:'BRL' }}</dd>
+                </div>
+            </dl>
+
+            <div class="table-container schedule">
+                <table class="data-table">
+                    <caption>Parcelas do acordo simulado</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Nº</th>
+                            <th scope="col">Vencimento</th>
+                            <th scope="col" class="numeric">Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (installment of simulated.installments; track installment.number) {
+                        <tr>
+                            <td>{{ installment.number }}</td>
+                            <td>{{ installment.dueDate | date:'dd/MM/yyyy' }}</td>
+                            <td class="numeric">{{ installment.amount | currency:'BRL' }}</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <button mat-flat-button color="primary" type="button" class="form-action" [disabled]="busy()"
+                (click)="formalize()">
+                <mat-icon aria-hidden="true">task_alt</mat-icon>
+                Formalizar acordo
+            </button>
+        </section>
+        }
+    </mat-card-content>
+</mat-card>
